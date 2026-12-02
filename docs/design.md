@@ -231,4 +231,8 @@ Typical-pricing estimate, not a live quote; treat as ±30 %. Prices are in USD.
 | **Total** | **~$240–290 (≈ $50–58 per board)** |
 
 Add ~20 % import VAT in the UK. The biggest remaining costs are the
-extended-part fees and the Ag9912 module. See the README for ways to cut both.
+extended-part fees and the Ag9912 module. To cut them:
+- Swap parts to JLCPCB "basic" library equivalents (buttons, TVS, inductors,
+  LEDs, USB-C); each swap saves a $3 fee.
+- Drop USB-C + CH340C for a 6-pin UART header (saves 2–3 fee lines and ~$1/board).
+- Order 10 boards: the fees are per order, so the per-board cost falls to ~$40–45.
