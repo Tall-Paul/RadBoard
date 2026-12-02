@@ -24,7 +24,8 @@ pro = {
         "classes": [
             nc("Default", 0.2, 0.25),
             nc("Power", 0.25, 0.6, via=0.8, drill=0.4),     # 12 V / 24 V / valve current
-            nc("PoE", 0.5, 0.5, via=0.8, drill=0.4),        # 57 V line side
+            nc("PoE", 0.5, 0.5, via=0.8, drill=0.4),        # 57 V line side (2.5 mm rule in .kicad_dru)
+            nc("Chassis", 0.5, 0.5, via=0.8, drill=0.4),    # shield / Bob Smith
             nc("Ethernet", 0.2, 0.2, dp_w=0.2, dp_gap=0.2),  # 100 ohm diff pairs (check stack-up)
             nc("RMII", 0.2, 0.2),
         ],
@@ -34,7 +35,8 @@ pro = {
         "netclass_patterns": (
             [{"netclass": "Power", "pattern": p} for p in
              ("+12V", "+24V", "*VSYS", "*SW_24V", "*SW_3V3", "*VALVE_P", "*VALVE_N", "*VALVE_SHUNT")]
-            + [{"netclass": "PoE", "pattern": p} for p in ("POE_VP", "POE_VN", "*BOB_SMITH*", "*CHASSIS*")]
+            + [{"netclass": "PoE", "pattern": p} for p in ("POE_VP", "POE_VN")]
+            + [{"netclass": "Chassis", "pattern": p} for p in ("*BOB_SMITH", "*CHASSIS")]
             + [{"netclass": "Ethernet", "pattern": p} for p in ("*ETH_TX*", "*ETH_RX*")]
             + [{"netclass": "RMII", "pattern": "EMAC_*"}]),
     },

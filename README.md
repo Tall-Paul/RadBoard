@@ -22,7 +22,8 @@ temperature sensors, and gets **both power and network from one PoE cable**
 hardware/
   RadBoard.kicad_pro / .kicad_sch   KiCad project, root sheet
   power|ethernet|mcu|usb|valve|sensor.kicad_sch
-  RadBoard.kicad_pcb                placed, NOT routed (starting point)
+  RadBoard.kicad_pcb                100 x 80 mm, placed, NOT routed (starting point)
+  RadBoard.kicad_dru                custom DRC rule: 2.5 mm PoE isolation clearance
   bom/RadBoard-BOM.csv              grouped BOM with suggested part numbers
   output/RadBoard-schematic.pdf     schematic PDF for review
   tools/                            generator scripts (see below)

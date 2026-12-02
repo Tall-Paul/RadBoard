@@ -5,8 +5,9 @@ Run with the system python that has KiCad's pcbnew module:
     /usr/bin/python3 hardware/tools/gen_pcb.py
 It creates hardware/RadBoard.kicad_pcb with: board outline, mounting holes,
 every footprint placed by functional block, nets assigned (ratsnest visible),
-GND pours on the isolated (secondary) side, an antenna keep-out, and an
-isolation keep-out strip between the PoE line side and the SELV side.
+GND pours on the isolated (secondary) side, an antenna keep-out, and a
+marked PoE line-side area (top-left) that the pours keep out of. The 2.5 mm
+creepage itself is enforced by the custom rule in RadBoard.kicad_dru.
 Footprints carry the schematic symbol paths, so "Update PCB from Schematic"
 in KiCad keeps them linked. Routing is left to the designer.
 """
@@ -20,8 +21,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), "RadBoard.kicad_pcb")
 FP_DIR = os.environ.get("KICAD7_FOOTPRINT_DIR", "/usr/share/kicad/footprints")
 
-W, H = 125.0, 90.0          # board size, mm
-ISO_X = 37.0                # centre of the isolation strip (x), see U1 placement
+W, H = 100.0, 80.0          # board size, mm (<= 100 x 100 for the cheapest fab tier)
+ISO_X = 29.0                # x of the isolation boundary; U1 straddles it
+PRI_Y = 31.0                # bottom of the PoE line-side (primary) area
 ISO_W = 3.0                 # >= 2.5 mm creepage for 1500 Vrms functional isolation
 
 mm = pcbnew.FromMM
@@ -118,63 +120,62 @@ def pad_centroid(ref, numbers):
 
 
 # --------------------------------------------------------------- big parts
-# RJ45 on the left edge. Choose the rotation that puts the jack mouth (the
-# end of the body away from the pins) at x = 0.
+# Top-left corner is the PoE line side: J1 + D1/C1 + U1's VIN row.
+# RJ45 on the left edge, mouth outwards (rotation that puts the pins on the right).
 best = None
 for rot in (0, 90, 180, 270):
-    place("J1", 0, 26, rot)
+    place("J1", 0, 0, rot)
     x0, y0, x1, y1 = bbox(footprints["J1"])
     px, _ = pad_centroid("J1", {"1", "2", "3", "4", "5", "6", "9", "10"})
-    score = px - (x0 + x1) / 2          # pins well to the right = mouth on the left
+    score = px - (x0 + x1) / 2
     if best is None or score > best[0]:
         best = (score, rot)
-place("J1", -2.0, 24, best[1])       # body overhangs the edge slightly, like a panel jack
+place("J1", -2.0, 1.0, best[1])      # body overhangs the edge slightly, like a panel jack
 
-# Ag9912 straddles the isolation strip: VIN pads on the left, VDC pads on the right.
+# Ag9912 straddles the boundary: VIN pads left of ISO_X, VDC pads right of it.
 for rot in (0, 90, 180, 270):
-    place("U1", ISO_X - 8, 30, rot)
+    place("U1", 0, 7.0, rot)
     vin = pad_centroid("U1", {"5", "6", "7", "8"})
     out = pad_centroid("U1", {"1", "2", "3"})
     if vin[0] < out[0] - 5:
         break
-x0, y0, x1, y1 = bbox(footprints["U1"])
-place("U1", ISO_X - (x1 - x0) / 2, 30, footprints["U1"].GetOrientationDegrees())
+dx = ISO_X - (vin[0] + out[0]) / 2
+p0 = footprints["U1"].GetPosition()
+footprints["U1"].SetPosition(V(pcbnew.ToMM(p0.x) + dx, pcbnew.ToMM(p0.y)))
 
-# ESP32 module top-right with the antenna end flush to the top edge.
+# ESP32 at the top edge, antenna end flush with the board edge.
 # Footprint F.Fab outline is x -9.05..9.05, y -15.79 (antenna end)..9.81.
-mod_x = 76.0
+mod_x = 45.0
 footprints["U5"].SetOrientationDegrees(0)
 footprints["U5"].SetPosition(V(mod_x + 9.05, 15.79))
 
-# Field connectors on the right edge.
-for ref, y in (("J2", 36), ("J3", 50)):
+# Field connectors on the right edge, USB-C on the bottom edge.
+for ref, y in (("J2", 10), ("J3", 31)):
     place(ref, 0, 0, 0)
     bx0, by0, bx1, by1 = bbox(footprints[ref])
     place(ref, W - (bx1 - bx0) - 0.3, y, 0)
-# USB-C at the bottom edge
-place("J6", 80, H - 9.5, 0)
-for ref, (x, y) in {"H1": (2, 2), "H2": (W - 8.5, 2), "H3": (2, H - 8.5), "H4": (W - 8.5, H - 8.5)}.items():
+place("J6", 50, H - 9.5, 0)
+for ref, (x, y) in {"H1": (1.5, PRI_Y + 3), "H2": (W - 8.0, 1.0),
+                    "H3": (1.5, H - 8.0), "H4": (W - 8.0, H - 8.0)}.items():
     place(ref, x, y)
 
 # ----------------------------------------------------------- small blocks
-# Primary (PoE line) side - only PoE input parts live left of the isolation strip.
-pack(["D1", "C1", "C13"], (2, 52, ISO_X - ISO_W / 2 - 0.5, 66))
-# Chassis bleed parts deliberately bridge the strip (CHASSIS <-> GND).
-place("C14", ISO_X - 3.0, 70, 0)
-place("R9", ISO_X - 2.5, 76, 0)
+pack(["D1", "C1", "C13"], (1, 22, ISO_X - ISO_W / 2, PRI_Y - 1.5))
+# Chassis bleed parts sit on the boundary under J1's shield pins (CHASSIS <-> GND).
+pack(["C14", "R9"], (12, PRI_Y + 1.5, 30, PRI_Y + 9), rot=90)
 pack(["U4", "R10", "R11", "R12", "R13", "FB1", "C15", "C16", "FB2", "C17", "C18", "C19",
       "C20", "C21", "C22", "R14", "R16", "R17", "R18", "C23", "R19", "R20", "R15"],
-     (ISO_X + ISO_W / 2 + 0.5, 7, 70, 28))
-pack(["C2", "C3", "D2", "D3", "U2", "C4", "C5", "L1", "C6", "C7", "R8", "D5",
-      "U3", "C8", "R1", "L2", "D4", "R2", "R3", "C9", "C10", "C34",
+     (ISO_X + 9, 26.5, 64, 41))
+pack(["C2", "C34", "L2", "D4", "D2", "D3", "C3", "C8", "U3", "R1", "R2", "R3", "C9", "C10",
+      "U2", "C4", "C5", "L1", "C6", "C7", "R8", "D5",
       "R4", "R5", "C11", "R6", "R7", "C12"],
-     (ISO_X + ISO_W / 2 + 9.5, 30, 75, H - 11))
-pack(["C24", "C25", "R21", "C26", "R22", "R24", "R23", "D6", "J5"], (76, 30, 97, 50))
+     (9.5, 42, 48, H - 1))
+pack(["C24", "C25", "R21", "C26", "R22", "R24", "R23", "D6"], (64.5, 26.5, 82, 41))
 pack(["F1", "D7", "D8", "Q3", "R29", "R30", "R31", "U8", "C28", "R32", "C29", "R33", "D9"],
-     (98, 10, W - 1, 35))
-pack(["F2", "R34", "R35", "C30", "D10", "D11"], (98, 62, W - 1, 73))
-pack(["U7", "U6", "R25", "R26", "C27", "Q1", "Q2", "R27", "R28"], (76, 52, 97, 79))
-pack(["SW1", "SW2", "SW3"], (ISO_X + ISO_W / 2 + 9.5, H - 10, 75, H - 1), gap=2.0, rot=90)
+     (68, 7.5, W - 13, 26))
+pack(["F2", "R34", "R35", "C30", "D10", "D11"], (68, 43, W - 1, 52))
+pack(["U7", "U6", "R25", "R26", "C27", "Q1", "Q2", "R27", "R28"], (49, 42, 67, H - 11))
+pack(["SW1", "SW2", "SW3", "J5"], (68, 54, W - 9, H - 1), gap=1.5, rot=90)
 
 # ------------------------------------------------------------- outline etc
 def edge_rect(x0, y0, x1, y1, layer=pcbnew.Edge_Cuts, width=0.1):
@@ -223,16 +224,31 @@ def poly_zone(pts, layer=None, net_name=None, keepout=False, name="", layers=Non
     return z
 
 
-sec_x = ISO_X + ISO_W / 2
+# GND pours everywhere except the PoE line-side corner (plus the creepage gap).
+gx, gy = ISO_X + ISO_W / 2, PRI_Y + ISO_W / 2
 for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
-    poly_zone([(sec_x + 0.5, 0.5), (W - 0.5, 0.5), (W - 0.5, H - 0.5), (sec_x + 0.5, H - 0.5)],
+    poly_zone([(gx, 0.5), (W - 0.5, 0.5), (W - 0.5, H - 0.5), (0.5, H - 0.5), (0.5, gy), (gx, gy)],
               layer=layer, net_name="GND", name="GND_SECONDARY")
-# isolation strip: no copper between PoE line side and SELV side (except U1 / C14 / R9 pads)
-poly_zone([(ISO_X - ISO_W / 2, 0), (ISO_X + ISO_W / 2, 0), (ISO_X + ISO_W / 2, H), (ISO_X - ISO_W / 2, H)],
-          keepout=True, name="ISOLATION_1500V", layers=[pcbnew.F_Cu, pcbnew.B_Cu])
 # antenna keep-out (module antenna end + 5 mm either side, per Espressif guidelines)
 poly_zone([(mod_x - 5, 0), (mod_x + 18 + 5, 0), (mod_x + 18 + 5, 7.0), (mod_x - 5, 7.0)],
           keepout=True, name="ANTENNA_KEEPOUT", layers=[pcbnew.F_Cu, pcbnew.B_Cu])
+
+
+def silk_line(a, b, layer=pcbnew.F_SilkS, width=0.15):
+    sh = pcbnew.PCB_SHAPE(board)
+    sh.SetShape(pcbnew.SHAPE_T_SEGMENT)
+    sh.SetStart(V(*a))
+    sh.SetEnd(V(*b))
+    sh.SetLayer(layer)
+    sh.SetWidth(mm(width))
+    board.Add(sh)
+
+
+# dashed outline of the PoE line-side area
+for x in range(0, int(ISO_X), 2):
+    silk_line((x, PRI_Y), (min(x + 1, ISO_X), PRI_Y))
+for y in range(0, int(PRI_Y), 2):
+    silk_line((ISO_X, y), (ISO_X, min(y + 1, PRI_Y)))
 
 
 def silk_text(text, x, y, size=1.2, layer=pcbnew.F_SilkS):
@@ -245,11 +261,10 @@ def silk_text(text, x, y, size=1.2, layer=pcbnew.F_SilkS):
     board.Add(t)
 
 
-silk_text("RadBoard rev A", 60, H - 2.0, 1.5)
-silk_text("PoE IN", 8, 22)
-silk_text("VALVE 24V", W - 8, 32)
-silk_text("TEMP 1-WIRE", W - 9, 48)
-silk_text("<- ISOLATION ->", ISO_X, 28.5, 0.9)
+silk_text("RadBoard rev A", 30, H - 2.0, 1.2)
+silk_text("PoE LINE SIDE - 1500V", 13, PRI_Y - 0.8, 0.8)
+silk_text("VALVE 24V", W - 6, 23.5, 1.0)
+silk_text("TEMP", W - 22, 30.0, 1.0)
 
 # design rules (also mirrored in RadBoard.kicad_pro)
 ds = board.GetDesignSettings()

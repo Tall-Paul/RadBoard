@@ -151,13 +151,17 @@ All analog inputs are on ADC1, so they keep working while Wi-Fi is on.
 ## 8. PCB layout guidance
 
 The generated `RadBoard.kicad_pcb` is **placed but not routed**. It's a
-starting point: outline 125 × 90 mm, M3 holes, GND pours, keep-outs. Before
-routing:
+starting point: a **100 × 80 mm** outline (inside JLCPCB's cheapest ≤ 100 × 100 mm
+tier), 4 × M3 holes, GND pours, keep-outs. Before routing:
 
-1. **Isolation.** Keep the PoE line side (J1 power pins, D1, C1, C13, U1 VIN
-   row) left of the `ISOLATION_1500V` rule area. Only U1, C14 and R9 may
-   bridge it. Hold ≥ 2.5 mm creepage, or ≥ 3 mm if you can. Don't pour GND
-   on the primary side.
+1. **Isolation.** The PoE line side is the top-left corner (J1, D1, C1, U1's
+   VIN row), marked with a dashed silkscreen line. The GND pours stay out of
+   it. `RadBoard.kicad_dru` adds a DRC rule: the **PoE** net class
+   (POE_VP/POE_VN) must keep ≥ 2.5 mm from every other net. Pads inside J1
+   are exempt, since the jack's own pin spacing is the manufacturer's
+   isolation design. The Ethernet pairs and the CHASSIS/Bob Smith nets may
+   cross the line, because their isolation is inside the magjack and the 2 kV
+   caps.
 2. **Antenna.** The ESP32 antenna end sits at the top edge over the
    `ANTENNA_KEEPOUT` area. Put no copper on any layer under it, and keep the
    metal enclosure/radiator away from it (or use the -32UE with an external
@@ -173,9 +177,9 @@ routing:
    path. Kelvin-connect R31 to U8 (IN+ at R31's top pad, IN- at R31's GND pad).
 7. **Thermal.** The Ag9912 module and boost dissipate ~1 W at full load.
    Leave copper around them and don't box the board in airtight.
-8. Consider shrinking the board. The primary side has spare room, and a
-   4-layer stack-up (signal/GND/power/signal) makes the RMII and diff pairs
-   much easier.
+8. Routing 2-layer at this density is doable but tight around the ESP32 and
+   PHY. A 4-layer stack-up (signal/GND/power/signal) makes the RMII and diff
+   pairs much easier, for a small extra cost at JLCPCB.
 
 `gen_pcb.py` only creates the first placement. After that, edit the PCB in
 KiCad and use **Update PCB from Schematic** (F8). Don't re-run the generator,
@@ -209,3 +213,22 @@ checked against a datasheet in this repo:
 4. Fit a 120 Ω/5 W resistor on J2 (200 mA) and check the current-sense
    reading (~1.0 V on IO34).
 5. Fit the actuator and DS18B20, then run the thermostat.
+
+## 11. Cost estimate (5 boards, JLCPCB Economic PCBA + hand-fitted THT)
+
+Typical-pricing estimate, not a live quote; treat as ±30 %. Prices are in USD.
+
+| Item | 5 boards |
+|---|---|
+| Bare PCB, 2-layer, 100 × 80 mm (≤ 100 × 100 tier) | $2–5 |
+| PCBA setup + stencil | ~$10 |
+| Extended-part fees ($3 × ~15–20 unique parts, once per order) | $45–60 |
+| SMD parts (~$9–12/board) | $45–60 |
+| Solder joints | ~$5 |
+| Shipping (DHL) | $20–30 |
+| **JLCPCB subtotal** | **~$130–170** |
+| Ag9912LP ×5, ARJP11A ×5, terminals/headers (Mouser/DigiKey/Farnell) | ~$110–120 |
+| **Total** | **~$240–290 (≈ $50–58 per board)** |
+
+Add ~20 % import VAT in the UK. The biggest remaining costs are the
+extended-part fees and the Ag9912 module. See the README for ways to cut both.
