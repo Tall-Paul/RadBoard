@@ -1,0 +1,1795 @@
+[
+ {
+  "ref": "D1",
+  "value": "SMAJ58CA",
+  "footprint": "Diode_SMD:D_SMA",
+  "mpn": "Littelfuse SMAJ58CA",
+  "desc": "Input surge clamp, as Ag99xx datasheet recommends",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/c7a83762-1041-5d8d-b6b5-17ef7c4d755b",
+  "lib_id": "Device:D_TVS",
+  "dnp": false,
+  "pads": {
+   "1": "POE_VP",
+   "2": "POE_VN"
+  }
+ },
+ {
+  "ref": "C1",
+  "value": "100n 100V",
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "mpn": "X7R 100V 1206",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/7e22b673-183b-53ca-a0da-f6b656556646",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "POE_VP",
+   "2": "POE_VN"
+  }
+ },
+ {
+  "ref": "U1",
+  "value": "Ag9912LP",
+  "footprint": "Converter_DCDC:Converter_DCDC_Silvertel_Ag99xxLP_THT",
+  "mpn": "Silvertel Ag9912LP (or Ag9912M SMT)",
+  "desc": "802.3af PD module, 12 V 1 A isolated. ADJ left open = 12.0 V",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/95bda4fd-4a7f-5f47-8f21-078c4c648e45",
+  "lib_id": "Converter_DCDC:Ag9905LP",
+  "dnp": false,
+  "pads": {
+   "5": "POE_VP",
+   "6": "POE_VP",
+   "7": "POE_VN",
+   "8": "POE_VN",
+   "1": "+12V",
+   "2": "+12V",
+   "3": "GND"
+  }
+ },
+ {
+  "ref": "C2",
+  "value": "220u 25V",
+  "footprint": "Capacitor_SMD:CP_Elec_8x10",
+  "mpn": "Panasonic EEE-FK1E221P",
+  "desc": "Bulk output cap - check Ag9912 datasheet minimum",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/bb008d59-0016-5623-8741-8ccd73a969b4",
+  "lib_id": "Device:C_Polarized",
+  "dnp": false,
+  "pads": {
+   "1": "+12V",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C3",
+  "value": "10u 25V",
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/97f4d1e4-3b3c-5394-b30a-e97682f47135",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "+12V",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "D2",
+  "value": "SS14",
+  "footprint": "Diode_SMD:D_SMA",
+  "mpn": "SS14",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/34e947db-e987-57a8-9bb1-b08b8ab19879",
+  "lib_id": "Device:D_Schottky",
+  "dnp": false,
+  "pads": {
+   "2": "+12V",
+   "1": "VSYS"
+  }
+ },
+ {
+  "ref": "D3",
+  "value": "SS14",
+  "footprint": "Diode_SMD:D_SMA",
+  "mpn": "SS14",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/a31ee347-85c9-52d8-b06c-ec0091da490a",
+  "lib_id": "Device:D_Schottky",
+  "dnp": false,
+  "pads": {
+   "2": "VBUS",
+   "1": "VSYS"
+  }
+ },
+ {
+  "ref": "U2",
+  "value": "AP63203WU",
+  "footprint": "Package_TO_SOT_SMD:TSOT-23-6",
+  "mpn": "Diodes AP63203WU-7",
+  "desc": "3.3 V 2 A sync buck, 3.8-32 V in",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/a7e1fe45-79c1-5bdf-a277-2b6ed0c2a944",
+  "lib_id": "Regulator_Switching:AP63203WU",
+  "dnp": false,
+  "pads": {
+   "3": "VSYS",
+   "2": "VSYS",
+   "4": "GND",
+   "5": "SW_3V3",
+   "6": "BST_3V3",
+   "1": "+3V3"
+  }
+ },
+ {
+  "ref": "C4",
+  "value": "10u 50V",
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/d23740d0-160e-5347-9e73-19bec74dce97",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "VSYS",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C5",
+  "value": "100n",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/71d2fa7a-c83a-54a0-a0e8-c967cce30e2d",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "BST_3V3",
+   "2": "SW_3V3"
+  }
+ },
+ {
+  "ref": "L1",
+  "value": "4u7",
+  "footprint": "Inductor_SMD:L_Bourns-SRN4018",
+  "mpn": "Bourns SRN4018-4R7M",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/5af125fd-9e07-5d59-bfec-4d529983b19c",
+  "lib_id": "Device:L",
+  "dnp": false,
+  "pads": {
+   "1": "SW_3V3",
+   "2": "+3V3"
+  }
+ },
+ {
+  "ref": "C6",
+  "value": "22u 10V",
+  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/c796f3d8-e148-54ce-83d3-937c6a23ebb7",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C7",
+  "value": "22u 10V",
+  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/5e8f146f-bcb4-531d-9398-56b40271c0d8",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R8",
+  "value": "1k",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/d494d7f1-670f-5fa5-a2b8-ab07162c584a",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "LED_PWR"
+  }
+ },
+ {
+  "ref": "D5",
+  "value": "GREEN",
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "mpn": "0603 green",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/52ad5b94-b5f8-569a-84bb-1567ef64da54",
+  "lib_id": "Device:LED",
+  "dnp": false,
+  "pads": {
+   "2": "LED_PWR",
+   "1": "GND"
+  }
+ },
+ {
+  "ref": "U3",
+  "value": "MT3608",
+  "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+  "mpn": "Aerosemi MT3608",
+  "desc": "1.2 MHz boost, 4 A switch, 28 V max out",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/164913fd-40c7-54c3-995a-222ba5e49d35",
+  "lib_id": "Regulator_Switching:MT3608",
+  "dnp": false,
+  "pads": {
+   "5": "+12V",
+   "4": "BOOST_EN",
+   "2": "GND",
+   "1": "SW_24V",
+   "3": "FB_24V"
+  }
+ },
+ {
+  "ref": "C8",
+  "value": "22u 25V",
+  "footprint": "Capacitor_SMD:C_1210_3225Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/dde38762-8a06-5a2d-bbc7-3eefd3091114",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "+12V",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R1",
+  "value": "100k",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "Keeps boost off while ESP32 boots",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/21c79389-2b1b-551d-bfea-32e49ef9b8e2",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "BOOST_EN",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "L2",
+  "value": "22u",
+  "footprint": "Inductor_SMD:L_Bourns_SRN6045TA",
+  "mpn": "Bourns SRN6045TA-220M",
+  "desc": "Isat >= 2 A",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/47033614-d210-567a-b6cf-16bed220250f",
+  "lib_id": "Device:L",
+  "dnp": false,
+  "pads": {
+   "1": "+12V",
+   "2": "SW_24V"
+  }
+ },
+ {
+  "ref": "D4",
+  "value": "SS34",
+  "footprint": "Diode_SMD:D_SMA",
+  "mpn": "SS34",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/0c23ee3c-2913-5337-9976-0060d68b515e",
+  "lib_id": "Device:D_Schottky",
+  "dnp": false,
+  "pads": {
+   "2": "SW_24V",
+   "1": "+24V"
+  }
+ },
+ {
+  "ref": "R2",
+  "value": "390k 1%",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/38367d27-3410-5cb4-a85d-a42ff6a7e7dd",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "+24V",
+   "2": "FB_24V"
+  }
+ },
+ {
+  "ref": "R3",
+  "value": "10k 1%",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/91361e93-8fee-53b7-a568-1fb2a3ad80d2",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "FB_24V",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C9",
+  "value": "10u 50V",
+  "footprint": "Capacitor_SMD:C_1210_3225Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/d47f7faa-069d-5c52-8ec4-4a54ee6ca17e",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "+24V",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C10",
+  "value": "10u 50V",
+  "footprint": "Capacitor_SMD:C_1210_3225Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/435f3e67-f752-5fef-9a51-59199f70bbbd",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "+24V",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C34",
+  "value": "47u 35V",
+  "footprint": "Capacitor_SMD:CP_Elec_6.3x7.7",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/e06ce86d-c147-527f-bf80-a12cba117fef",
+  "lib_id": "Device:C_Polarized",
+  "dnp": false,
+  "pads": {
+   "1": "+24V",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R4",
+  "value": "100k 1%",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/c80097d7-6105-53e9-8892-400adda161d5",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "+24V",
+   "2": "V24_SENSE"
+  }
+ },
+ {
+  "ref": "R5",
+  "value": "10k 1%",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/c77f6be1-447f-5c7a-96fc-b6d0c6717628",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "V24_SENSE",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C11",
+  "value": "100n",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/720c5a3e-64d0-5634-899c-11b5ef59e858",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "V24_SENSE",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R6",
+  "value": "100k 1%",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/52fb0f36-df0c-5509-b232-1818a4bf633a",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "+12V",
+   "2": "V12_SENSE"
+  }
+ },
+ {
+  "ref": "R7",
+  "value": "22k 1%",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/08195d09-9f6a-5ad3-a142-2f8c58757819",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "V12_SENSE",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C12",
+  "value": "100n",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Power",
+  "sheetfile": "power.kicad_sch",
+  "path": "/e36016fe-06e3-5d02-980b-5c31ad41b7a9/32258fdd-79a2-50fb-9f9f-5abe87972f06",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "V12_SENSE",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "J1",
+  "value": "ARJP11A-MASA-B-A-EMU2",
+  "footprint": "Connector_RJ:RJ45_Abracon_ARJP11A-MA_Horizontal",
+  "mpn": "Abracon ARJP11A-MASA-B-A-EMU2",
+  "desc": "10/100 PoE magjack with internal bridges. CHECK LED pin polarity against datasheet",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/577d5796-926c-5b8b-a8d7-42a0f6409e1a",
+  "lib_id": "Connector:RJ45_Abracon_ARJP11A-MASA-B-A-EMU2",
+  "dnp": false,
+  "pads": {
+   "1": "ETH_TXP",
+   "2": "ETH_TXN",
+   "3": "ETH_RXP",
+   "6": "ETH_RXN",
+   "4": "ETH_CT",
+   "5": "ETH_CT",
+   "9": "POE_VP",
+   "10": "POE_VN",
+   "7": "BOB_SMITH",
+   "SH": "CHASSIS",
+   "13": "JLED_Y_A",
+   "14": "PHY_LED2",
+   "11": "PHY_LED1_R",
+   "12": "GND"
+  }
+ },
+ {
+  "ref": "C13",
+  "value": "1n 2kV",
+  "footprint": "Capacitor_SMD:C_1812_4532Metric",
+  "mpn": "X7R 2kV 1812",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/04c8ef25-5ad5-58b3-b298-e28adcd93498",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "BOB_SMITH",
+   "2": "CHASSIS"
+  }
+ },
+ {
+  "ref": "C14",
+  "value": "1n 2kV",
+  "footprint": "Capacitor_SMD:C_1812_4532Metric",
+  "mpn": "X7R 2kV 1812",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/71995507-51f1-565f-aef3-9785ae6cf2aa",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "CHASSIS",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R9",
+  "value": "1M",
+  "footprint": "Resistor_SMD:R_1206_3216Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/4b34b60e-3344-50db-aafc-c2c857700f7b",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "CHASSIS",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R19",
+  "value": "330",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "LED1: active-high (REGOFF strap = 0)",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/bd78260d-1a26-5e7a-9ad7-608721c38a17",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "PHY_LED1",
+   "2": "PHY_LED1_R"
+  }
+ },
+ {
+  "ref": "R20",
+  "value": "330",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "LED2: active-low (nINTSEL strap = 1)",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/e1d5317c-1dc1-5436-a95b-d5ece0081dc0",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "JLED_Y_A"
+  }
+ },
+ {
+  "ref": "FB1",
+  "value": "220R@100M",
+  "footprint": "Inductor_SMD:L_0603_1608Metric",
+  "mpn": "Murata BLM18PG221SN1D",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/185c145a-40bc-5ed7-8867-49567a056f42",
+  "lib_id": "Device:FerriteBead_Small",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "ETH_CT"
+  }
+ },
+ {
+  "ref": "C15",
+  "value": "10u",
+  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/a946ce80-7d51-5225-b705-f5819161f482",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "ETH_CT",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C16",
+  "value": "100n",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/bfe2bd4a-5cc7-5fcc-9bbd-defa629f9642",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "ETH_CT",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R10",
+  "value": "49R9 1%",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/d55144fe-3ca9-5329-b6c7-b41f54a1e7fc",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "ETH_CT",
+   "2": "ETH_TXP"
+  }
+ },
+ {
+  "ref": "R11",
+  "value": "49R9 1%",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/ab9160e0-3e6c-510f-a265-1d6763a71f9f",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "ETH_CT",
+   "2": "ETH_TXN"
+  }
+ },
+ {
+  "ref": "R12",
+  "value": "49R9 1%",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/69118ebd-342b-59cc-892a-f74739d8e5e5",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "ETH_CT",
+   "2": "ETH_RXP"
+  }
+ },
+ {
+  "ref": "R13",
+  "value": "49R9 1%",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/8b4e1cc5-3e7a-56ce-827b-d5ec4d01f1d8",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "ETH_CT",
+   "2": "ETH_RXN"
+  }
+ },
+ {
+  "ref": "FB2",
+  "value": "220R@100M",
+  "footprint": "Inductor_SMD:L_0603_1608Metric",
+  "mpn": "Murata BLM18PG221SN1D",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/431c8f9f-0cbe-5d2c-9171-066ba2fe9cb5",
+  "lib_id": "Device:FerriteBead_Small",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "VDDA_ETH"
+  }
+ },
+ {
+  "ref": "C17",
+  "value": "10u",
+  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/a04b613d-93f2-58d7-9d71-20b4386f8a06",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "VDDA_ETH",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C18",
+  "value": "100n",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/c74cc8d4-afb7-577b-828f-34f548572d7a",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "VDDA_ETH",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C19",
+  "value": "100n",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/a98a67d7-bcb2-5f50-a000-a769c2e6a3d7",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "VDDA_ETH",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C20",
+  "value": "100n",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "VDDIO decoupling",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/a0e9f867-7139-5c82-a938-baff884ba7ff",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C21",
+  "value": "1u",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/033dba23-f332-55ca-acf5-98cb0bdc7fe3",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "VDDCR",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C22",
+  "value": "470p",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/36c36e69-fbb1-5355-b2a4-ed0c20b1edef",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "VDDCR",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "U4",
+  "value": "LAN8720A",
+  "footprint": "Package_DFN_QFN:VQFN-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm_ThermalVias",
+  "mpn": "Microchip LAN8720A-CP-TR",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/3e256411-953f-52ce-9a34-431d4eedb564",
+  "lib_id": "Interface_Ethernet:LAN8720A",
+  "dnp": false,
+  "pads": {
+   "1": "VDDA_ETH",
+   "19": "VDDA_ETH",
+   "9": "+3V3",
+   "6": "VDDCR",
+   "25": "GND",
+   "21": "ETH_TXP",
+   "20": "ETH_TXN",
+   "23": "ETH_RXP",
+   "22": "ETH_RXN",
+   "24": "RBIAS",
+   "3": "PHY_LED1",
+   "2": "PHY_LED2",
+   "17": "EMAC_TXD0",
+   "18": "EMAC_TXD1",
+   "16": "EMAC_TXEN",
+   "8": "EMAC_RXD0",
+   "7": "EMAC_RXD1",
+   "11": "EMAC_CRSDV",
+   "10": "PHYAD0",
+   "12": "EMAC_MDIO",
+   "13": "EMAC_MDC",
+   "15": "PHY_NRST",
+   "5": "ETH_CLKIN"
+  }
+ },
+ {
+  "ref": "R14",
+  "value": "12k1 1%",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/b47b09e1-c36f-532f-99ef-b66d07e7a9bb",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "RBIAS",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R16",
+  "value": "10k",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "PHY address 0",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/01772c67-ba28-5377-8c99-25676c28a3ab",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "PHYAD0",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R17",
+  "value": "1k5",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "MDIO pull-up",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/3b7a391e-8dd3-57da-9a6a-90ccf84e4dd6",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "EMAC_MDIO"
+  }
+ },
+ {
+  "ref": "R18",
+  "value": "10k",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/cdf9cc27-6546-57b4-947a-eb0c3717064e",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "PHY_NRST"
+  }
+ },
+ {
+  "ref": "C23",
+  "value": "100n",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/75eed0a6-71bb-578e-bf7e-1aecdd7fbfd3",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "PHY_NRST",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R15",
+  "value": "33R",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "Series termination at ESP32 GPIO17, place near U5",
+  "sheet": "Ethernet",
+  "sheetfile": "ethernet.kicad_sch",
+  "path": "/0acd1705-7f6f-56d7-a925-da8f589c2b9c/a2efe0f3-2e3a-578f-af35-f63bad89e5d1",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "EMAC_CLK",
+   "2": "ETH_CLKIN"
+  }
+ },
+ {
+  "ref": "U5",
+  "value": "ESP32-WROOM-32E-N8",
+  "footprint": "RF_Module:ESP32-WROOM-32D",
+  "mpn": "Espressif ESP32-WROOM-32E-N8",
+  "desc": "Antenna must overhang the board edge or sit over a copper keep-out",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/7b05f9cc-9af8-5b01-90ee-7a5faa69bd43",
+  "lib_id": "RF_Module:ESP32-WROOM-32E",
+  "dnp": false,
+  "pads": {
+   "2": "+3V3",
+   "1": "GND",
+   "15": "GND",
+   "38": "GND",
+   "39": "GND",
+   "3": "ESP_EN",
+   "25": "ESP_IO0",
+   "35": "ESP_TXD",
+   "34": "ESP_RXD",
+   "28": "EMAC_CLK",
+   "31": "EMAC_TXD0",
+   "36": "EMAC_TXD1",
+   "33": "EMAC_TXEN",
+   "10": "EMAC_RXD0",
+   "11": "EMAC_RXD1",
+   "12": "EMAC_CRSDV",
+   "37": "EMAC_MDC",
+   "30": "EMAC_MDIO",
+   "29": "PHY_NRST",
+   "8": "VALVE_EN",
+   "9": "ONEWIRE",
+   "6": "VALVE_ISENSE",
+   "7": "V24_SENSE",
+   "4": "V12_SENSE",
+   "5": "EXP_IO39",
+   "16": "BOOST_EN",
+   "24": "STATUS_LED",
+   "26": "USER_BTN",
+   "27": "EXP_IO16",
+   "13": "EXP_IO14",
+   "23": "EXP_IO15"
+  }
+ },
+ {
+  "ref": "C24",
+  "value": "22u 10V",
+  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/ce148c34-9637-5f22-a651-a68110367fee",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C25",
+  "value": "100n",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/38fb8717-fc5b-52bf-8f11-b9deea0cf698",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R21",
+  "value": "10k",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/7a8e19be-0cfb-54db-9f81-92e4b3694b49",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "ESP_EN"
+  }
+ },
+ {
+  "ref": "C26",
+  "value": "1u",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/0510a62c-7167-5ea1-9d4c-c40bd0354350",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "ESP_EN",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R22",
+  "value": "10k",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/008b4159-87f3-5713-9a56-9c212a5fbafc",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "ESP_IO0"
+  }
+ },
+ {
+  "ref": "R24",
+  "value": "10k",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/34a228e2-d1d8-5eeb-9699-fbd63f381d18",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "USER_BTN"
+  }
+ },
+ {
+  "ref": "SW1",
+  "value": "RESET",
+  "footprint": "Button_Switch_SMD:SW_SPST_TL3342",
+  "mpn": "E-Switch TL3342F160QG",
+  "desc": "",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/6413693e-9aa0-5dcf-a047-2c3e932c46e5",
+  "lib_id": "Switch:SW_Push",
+  "dnp": false,
+  "pads": {
+   "1": "ESP_EN",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "SW2",
+  "value": "BOOT",
+  "footprint": "Button_Switch_SMD:SW_SPST_TL3342",
+  "mpn": "E-Switch TL3342F160QG",
+  "desc": "",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/228141d7-ae80-5699-bf68-6cd6b9caf27d",
+  "lib_id": "Switch:SW_Push",
+  "dnp": false,
+  "pads": {
+   "1": "ESP_IO0",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "SW3",
+  "value": "USER",
+  "footprint": "Button_Switch_SMD:SW_SPST_TL3342",
+  "mpn": "E-Switch TL3342F160QG",
+  "desc": "Manual valve override / factory reset",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/b6c9674c-336e-5e18-b3dc-da03079fe6bc",
+  "lib_id": "Switch:SW_Push",
+  "dnp": false,
+  "pads": {
+   "1": "USER_BTN",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R23",
+  "value": "1k",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/5d81e23e-73b9-51cf-8782-e7b19d69b56f",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "STATUS_LED",
+   "2": "LED_STAT"
+  }
+ },
+ {
+  "ref": "D6",
+  "value": "BLUE",
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "mpn": "0603 blue",
+  "desc": "",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/2f4cba8c-6a44-5785-acd5-de32ea6bb125",
+  "lib_id": "Device:LED",
+  "dnp": false,
+  "pads": {
+   "2": "LED_STAT",
+   "1": "GND"
+  }
+ },
+ {
+  "ref": "J5",
+  "value": "EXPANSION",
+  "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+  "mpn": "",
+  "desc": "Spare IO, e.g. I2C SDA=IO16 SCL=IO14 for a display or SHT4x",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/6379b24d-0172-50b9-b4d2-20843c837966",
+  "lib_id": "Connector_Generic:Conn_01x06",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "EXP_IO16",
+   "3": "EXP_IO14",
+   "4": "EXP_IO15",
+   "5": "EXP_IO39",
+   "6": "GND"
+  }
+ },
+ {
+  "ref": "H1",
+  "value": "M3",
+  "footprint": "MountingHole:MountingHole_3.2mm_M3",
+  "mpn": "",
+  "desc": "",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/c19c2101-0738-5176-b78f-b29bad7b755d",
+  "lib_id": "Mechanical:MountingHole",
+  "dnp": false,
+  "pads": {}
+ },
+ {
+  "ref": "H2",
+  "value": "M3",
+  "footprint": "MountingHole:MountingHole_3.2mm_M3",
+  "mpn": "",
+  "desc": "",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/bd40f3a9-0eff-511a-b7de-b93d892bb593",
+  "lib_id": "Mechanical:MountingHole",
+  "dnp": false,
+  "pads": {}
+ },
+ {
+  "ref": "H3",
+  "value": "M3",
+  "footprint": "MountingHole:MountingHole_3.2mm_M3",
+  "mpn": "",
+  "desc": "",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/3c1c146e-de9a-576f-9fa6-be6aa774dbac",
+  "lib_id": "Mechanical:MountingHole",
+  "dnp": false,
+  "pads": {}
+ },
+ {
+  "ref": "H4",
+  "value": "M3",
+  "footprint": "MountingHole:MountingHole_3.2mm_M3",
+  "mpn": "",
+  "desc": "",
+  "sheet": "MCU",
+  "sheetfile": "mcu.kicad_sch",
+  "path": "/6d11fbdc-686f-5203-b074-5ad300501e3c/5b5d5182-a798-5608-964a-b6f75ba10331",
+  "lib_id": "Mechanical:MountingHole",
+  "dnp": false,
+  "pads": {}
+ },
+ {
+  "ref": "J6",
+  "value": "USB-C",
+  "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+  "mpn": "HRO TYPE-C-31-M-12",
+  "desc": "",
+  "sheet": "USB",
+  "sheetfile": "usb.kicad_sch",
+  "path": "/41912752-d971-53e7-a4c4-3dd0fb17dd01/8766f40b-07e4-5101-a554-30883f81f9d6",
+  "lib_id": "Connector:USB_C_Receptacle_USB2.0_16P",
+  "dnp": false,
+  "pads": {
+   "A4": "VBUS",
+   "A9": "VBUS",
+   "B4": "VBUS",
+   "B9": "VBUS",
+   "A1": "GND",
+   "A12": "GND",
+   "B1": "GND",
+   "B12": "GND",
+   "S1": "GND",
+   "A5": "USB_CC1",
+   "B5": "USB_CC2",
+   "A6": "USB_DP",
+   "B6": "USB_DP",
+   "A7": "USB_DN",
+   "B7": "USB_DN"
+  }
+ },
+ {
+  "ref": "R25",
+  "value": "5k1",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "USB",
+  "sheetfile": "usb.kicad_sch",
+  "path": "/41912752-d971-53e7-a4c4-3dd0fb17dd01/20d2bc4d-bfb2-5b7e-afd9-f871ca39a585",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "USB_CC1",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R26",
+  "value": "5k1",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "USB",
+  "sheetfile": "usb.kicad_sch",
+  "path": "/41912752-d971-53e7-a4c4-3dd0fb17dd01/27806865-bd2e-5be5-bc4a-b716af4e4d41",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "USB_CC2",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "U6",
+  "value": "USBLC6-2SC6",
+  "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+  "mpn": "ST USBLC6-2SC6",
+  "desc": "",
+  "sheet": "USB",
+  "sheetfile": "usb.kicad_sch",
+  "path": "/41912752-d971-53e7-a4c4-3dd0fb17dd01/0663094e-cf3a-5c9d-a9ce-b841b8bbd499",
+  "lib_id": "Power_Protection:USBLC6-2SC6",
+  "dnp": false,
+  "pads": {
+   "1": "USB_DP",
+   "6": "USB_DP",
+   "3": "USB_DN",
+   "4": "USB_DN",
+   "5": "VBUS",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "U7",
+  "value": "CH340C",
+  "footprint": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+  "mpn": "WCH CH340C",
+  "desc": "Internal oscillator; V3 tied to VCC for 3.3 V operation",
+  "sheet": "USB",
+  "sheetfile": "usb.kicad_sch",
+  "path": "/41912752-d971-53e7-a4c4-3dd0fb17dd01/f099493d-2d85-5859-9040-3a58ffa981be",
+  "lib_id": "Interface_USB:CH340C",
+  "dnp": false,
+  "pads": {
+   "16": "+3V3",
+   "4": "+3V3",
+   "1": "GND",
+   "5": "USB_DP",
+   "6": "USB_DN",
+   "2": "ESP_RXD",
+   "3": "ESP_TXD",
+   "13": "USB_DTR",
+   "14": "USB_RTS"
+  }
+ },
+ {
+  "ref": "C27",
+  "value": "100n",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "USB",
+  "sheetfile": "usb.kicad_sch",
+  "path": "/41912752-d971-53e7-a4c4-3dd0fb17dd01/f796155b-0270-506c-8cb7-f922849c46e7",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "Q1",
+  "value": "MMBT3904",
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "mpn": "MMBT3904",
+  "desc": "",
+  "sheet": "USB",
+  "sheetfile": "usb.kicad_sch",
+  "path": "/41912752-d971-53e7-a4c4-3dd0fb17dd01/2cccedc2-ee11-5ac5-8ce2-357f794398d5",
+  "lib_id": "Device:Q_NPN_BEC",
+  "dnp": false,
+  "pads": {
+   "1": "AR_B1",
+   "2": "USB_RTS",
+   "3": "ESP_EN"
+  }
+ },
+ {
+  "ref": "Q2",
+  "value": "MMBT3904",
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "mpn": "MMBT3904",
+  "desc": "",
+  "sheet": "USB",
+  "sheetfile": "usb.kicad_sch",
+  "path": "/41912752-d971-53e7-a4c4-3dd0fb17dd01/8ad56f9b-77ae-531c-bfc1-add692937fc2",
+  "lib_id": "Device:Q_NPN_BEC",
+  "dnp": false,
+  "pads": {
+   "1": "AR_B2",
+   "2": "USB_DTR",
+   "3": "ESP_IO0"
+  }
+ },
+ {
+  "ref": "R27",
+  "value": "10k",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "USB",
+  "sheetfile": "usb.kicad_sch",
+  "path": "/41912752-d971-53e7-a4c4-3dd0fb17dd01/5e6b53e8-bb4e-5f18-b3e2-46b135a5ef08",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "USB_DTR",
+   "2": "AR_B1"
+  }
+ },
+ {
+  "ref": "R28",
+  "value": "10k",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "USB",
+  "sheetfile": "usb.kicad_sch",
+  "path": "/41912752-d971-53e7-a4c4-3dd0fb17dd01/248524b1-2822-52a4-8292-1ba55bc05b0d",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "USB_RTS",
+   "2": "AR_B2"
+  }
+ },
+ {
+  "ref": "J2",
+  "value": "VALVE 24V",
+  "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+  "mpn": "Phoenix MKDS 1,5/2-5,08",
+  "desc": "Pin 1 = +24 V (switched return on pin 2)",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/7f7acfee-5f71-5338-b804-5a532cc931f0",
+  "lib_id": "Connector:Screw_Terminal_01x02",
+  "dnp": false,
+  "pads": {
+   "1": "VALVE_P",
+   "2": "VALVE_N"
+  }
+ },
+ {
+  "ref": "F1",
+  "value": "0.5A hold",
+  "footprint": "Fuse:Fuse_1812_4532Metric",
+  "mpn": "1812 PTC Ihold 0.5 A, Vmax >= 30 V",
+  "desc": "",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/399cf893-451f-577b-9841-bd1f0033b2f8",
+  "lib_id": "Device:Polyfuse_Small",
+  "dnp": false,
+  "pads": {
+   "1": "+24V",
+   "2": "VALVE_P"
+  }
+ },
+ {
+  "ref": "D7",
+  "value": "SMAJ26CA",
+  "footprint": "Diode_SMD:D_SMA",
+  "mpn": "Littelfuse SMAJ26CA",
+  "desc": "",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/e28e3c8a-2578-5c2e-8300-76b726a31f42",
+  "lib_id": "Device:D_TVS",
+  "dnp": false,
+  "pads": {
+   "1": "VALVE_P",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "D8",
+  "value": "SS14",
+  "footprint": "Diode_SMD:D_SMA",
+  "mpn": "SS14",
+  "desc": "",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/ba6f1eff-b6ce-5fde-9f06-e0d5b789ac05",
+  "lib_id": "Device:D_Schottky",
+  "dnp": false,
+  "pads": {
+   "2": "VALVE_N",
+   "1": "VALVE_P"
+  }
+ },
+ {
+  "ref": "R33",
+  "value": "10k",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "Valve-energised indicator across the load",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/15d429cb-334c-525f-beca-6d758a66e924",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "VALVE_P",
+   "2": "LED_VALVE"
+  }
+ },
+ {
+  "ref": "D9",
+  "value": "RED",
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "mpn": "0603 red",
+  "desc": "",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/43250505-15d8-5bad-a4b2-6e742f4e4d08",
+  "lib_id": "Device:LED",
+  "dnp": false,
+  "pads": {
+   "2": "LED_VALVE",
+   "1": "VALVE_N"
+  }
+ },
+ {
+  "ref": "Q3",
+  "value": "Si2318CDS",
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "mpn": "Vishay Si2318CDS-T1-GE3",
+  "desc": "40 V, 42 mOhm at 4.5 V Vgs, logic level",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/bc2cd391-800d-5d12-a317-2fd58c62a714",
+  "lib_id": "Device:Q_NMOS_GSD",
+  "dnp": false,
+  "pads": {
+   "1": "VALVE_G",
+   "3": "VALVE_N",
+   "2": "VALVE_SHUNT"
+  }
+ },
+ {
+  "ref": "R29",
+  "value": "100R",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/08d15356-df06-5f36-95f2-e4ba91ced3b9",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "VALVE_EN",
+   "2": "VALVE_G"
+  }
+ },
+ {
+  "ref": "R30",
+  "value": "100k",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "Gate pull-down: valve OFF at boot/reset",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/1b812fd2-b656-55e7-8822-c51e068c2acb",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "VALVE_G",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R31",
+  "value": "0R1 1%",
+  "footprint": "Resistor_SMD:R_1206_3216Metric",
+  "mpn": "Yageo PT1206FR-070R1L",
+  "desc": "Kelvin-connect to U8",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/151ddc29-c59e-5dc4-888a-26822ac452a5",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "VALVE_SHUNT",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "U8",
+  "value": "INA180A2",
+  "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+  "mpn": "TI INA180A2IDBVR",
+  "desc": "",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/aaa864bb-0661-5fe0-899d-3d068552f96c",
+  "lib_id": "Amplifier_Current:INA180A2",
+  "dnp": false,
+  "pads": {
+   "3": "VALVE_SHUNT",
+   "4": "GND",
+   "5": "+3V3",
+   "2": "GND",
+   "1": "ISENSE_RAW"
+  }
+ },
+ {
+  "ref": "C28",
+  "value": "100n",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/82947d77-eab2-5fdb-8f97-327e838e103a",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R32",
+  "value": "1k",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/4567ce30-afa3-515c-8a18-3b17ec9445e4",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "ISENSE_RAW",
+   "2": "VALVE_ISENSE"
+  }
+ },
+ {
+  "ref": "C29",
+  "value": "100n",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/90d61211-e824-589b-9656-1c0bc9b20ce3",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "VALVE_ISENSE",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "J3",
+  "value": "TEMP 1-WIRE",
+  "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",
+  "mpn": "Phoenix MKDS 1,5/3-5,08",
+  "desc": "1 = 3V3 (red), 2 = DQ (yellow), 3 = GND (black)",
+  "sheet": "Sensor",
+  "sheetfile": "sensor.kicad_sch",
+  "path": "/58293173-627a-5888-a4eb-43fdbbc6f9a4/90cca13e-861b-5045-b28a-9f61c0525b29",
+  "lib_id": "Connector:Screw_Terminal_01x03",
+  "dnp": false,
+  "pads": {
+   "1": "OW_3V3",
+   "2": "OW_DQ",
+   "3": "GND"
+  }
+ },
+ {
+  "ref": "F2",
+  "value": "0.1A hold",
+  "footprint": "Fuse:Fuse_0805_2012Metric",
+  "mpn": "Bourns MF-PSMF010X-2",
+  "desc": "",
+  "sheet": "Sensor",
+  "sheetfile": "sensor.kicad_sch",
+  "path": "/58293173-627a-5888-a4eb-43fdbbc6f9a4/37aba39e-e87f-5316-8dde-d57910157855",
+  "lib_id": "Device:Polyfuse_Small",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "OW_3V3"
+  }
+ },
+ {
+  "ref": "R34",
+  "value": "4k7",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "1-Wire pull-up",
+  "sheet": "Sensor",
+  "sheetfile": "sensor.kicad_sch",
+  "path": "/58293173-627a-5888-a4eb-43fdbbc6f9a4/a63bbdad-8a8a-5ab5-9910-7759191b2360",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "+3V3",
+   "2": "OW_DQ"
+  }
+ },
+ {
+  "ref": "R35",
+  "value": "22R",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "Series damping to IO33",
+  "sheet": "Sensor",
+  "sheetfile": "sensor.kicad_sch",
+  "path": "/58293173-627a-5888-a4eb-43fdbbc6f9a4/caaaec99-4cfb-5616-b945-8a4d2ba75038",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "OW_DQ",
+   "2": "ONEWIRE"
+  }
+ },
+ {
+  "ref": "C30",
+  "value": "100n",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "",
+  "sheet": "Sensor",
+  "sheetfile": "sensor.kicad_sch",
+  "path": "/58293173-627a-5888-a4eb-43fdbbc6f9a4/76645059-2d73-5b92-999c-59261e7159c3",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "OW_3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "D10",
+  "value": "PESD5V0S1BL",
+  "footprint": "Diode_SMD:D_SOD-323",
+  "mpn": "Nexperia PESD5V0S1BL",
+  "desc": "",
+  "sheet": "Sensor",
+  "sheetfile": "sensor.kicad_sch",
+  "path": "/58293173-627a-5888-a4eb-43fdbbc6f9a4/fc04659c-0daa-5d78-993a-8bcfc4d24c53",
+  "lib_id": "Device:D_TVS",
+  "dnp": false,
+  "pads": {
+   "1": "OW_DQ",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "D11",
+  "value": "PESD5V0S1BL",
+  "footprint": "Diode_SMD:D_SOD-323",
+  "mpn": "Nexperia PESD5V0S1BL",
+  "desc": "",
+  "sheet": "Sensor",
+  "sheetfile": "sensor.kicad_sch",
+  "path": "/58293173-627a-5888-a4eb-43fdbbc6f9a4/5dfaca18-8cad-5894-bd72-dee861ac19f0",
+  "lib_id": "Device:D_TVS",
+  "dnp": false,
+  "pads": {
+   "1": "OW_3V3",
+   "2": "GND"
+  }
+ }
+]

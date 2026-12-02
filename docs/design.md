@@ -1,0 +1,211 @@
+# RadBoard design notes (rev A)
+
+A PoE-powered ESP32 board that switches one **24 V thermal (wax) radiator valve
+actuator** and reads **DS18B20 1-Wire** temperature sensors. Data and power come
+over a single Ethernet cable (IEEE 802.3af).
+
+## 1. Requirements
+
+| Requirement | How it's met |
+|---|---|
+| ESP32 based | ESP32-WROOM-32E module (Wi-Fi/BLE stays available as a fallback) |
+| Data over Ethernet | LAN8720A 10/100 PHY on the ESP32's internal EMAC (RMII) |
+| Power over Ethernet | PoE magjack with internal bridges → Silvertel Ag9912 802.3af PD module (isolated 12 V) |
+| Drive a 24 V device | MT3608 boost to 24 V → protected low-side MOSFET switch with current sense |
+| Temperature input | 3-pin screw terminal for DS18B20, with PTC + ESD protection |
+| Programmable | USB-C (CH340C) with auto-reset; BOOT/RESET buttons |
+
+## 2. Block diagram
+
+```mermaid
+flowchart LR
+  RJ45["RJ45 PoE magjack<br/>ARJP11A (bridges inside)"] -- "37–57 V" --> PD["Ag9912 PD module<br/>802.3af, isolated 12 V / 1 A"]
+  RJ45 -- "TX/RX pairs" --> PHY["LAN8720A PHY"]
+  PHY -- "RMII + MDIO<br/>50 MHz from IO17" --> ESP["ESP32-WROOM-32E"]
+  PD -- "12 V" --> BOOST["MT3608 boost<br/>24 V, EN=IO13"]
+  PD -- "12 V" --> OR(("diode OR<br/>VSYS"))
+  USB["USB-C + CH340C"] -- "5 V" --> OR
+  USB -- "UART + auto-reset" --> ESP
+  OR --> BUCK["AP63203 buck<br/>3.3 V 2 A"] --> ESP
+  BOOST -- "24 V" --> FUSE["PTC 0.5 A"] --> VALVE["Valve terminal J2"]
+  VALVE --> FET["Si2318 low-side<br/>gate=IO32"] --> SHUNT["0.1 Ω + INA180A2<br/>→ IO34"]
+  TEMP["DS18B20 terminal J3"] -- "1-Wire" --> ESP
+```
+
+## 3. Power
+
+### 3.1 PoE input
+* **J1 Abracon ARJP11A-MASA-B-A-EMU2**: 10/100 magjack. Both bridge rectifiers
+  (data-pair *and* spare-pair, i.e. Mode A and Mode B PSEs) are inside the jack,
+  so V+/V- (pins 9/10) is already polarised DC. Bob Smith terminations are
+  inside too. Pin 7, the Bob Smith common, goes to chassis through C13 (1 nF 2 kV).
+* **D1 SMAJ58CA + C1 100 nF/100 V** across the input, as the Ag99xx datasheet recommends.
+* **U1 Silvertel Ag9912LP** (through-hole DIL; the Ag9912M is the SMT version and
+  needs a footprint change). It handles detection, classification and a
+  **1500 V isolated** 12 V output (12 W at 70 °C). With ADJ open it gives 12.0 V.
+
+Everything to the right of U1 is SELV and floats with respect to the cable.
+The shield and chassis bleed to GND through C14 (1 nF 2 kV) and R9 (1 MΩ).
+
+### 3.2 Rails
+| Rail | Source | Load |
+|---|---|---|
+| +12V | Ag9912 | boost input, VSYS |
+| VSYS | 12 V ⊕ USB 5 V via SS14 diodes | AP63203 buck |
+| +3V3 | AP63203WU (fixed 3.3 V, 2 A) | ESP32, PHY, CH340C, INA180, sensor |
+| +24V | MT3608 boost from 12 V, enabled by IO13 | valve only |
+
+The board runs from USB alone for flashing and debug. The 24 V boost only
+runs from PoE, so a laptop's USB port is never asked to heat a valve.
+
+**MT3608 feedback:** Vout = 0.6 V × (1 + 390k/10k) = **24.0 V**. The MT3608 is
+rated to 28 V out, so there's 4 V of headroom. D7 (SMAJ26CA) clamps the valve
+side. R1 holds EN low until firmware enables it.
+
+### 3.3 Power budget (802.3af, PD side ≤ 12.95 W; Ag9912 ≤ 12 W)
+| Load | Typical | Worst case |
+|---|---|---|
+| ESP32 (Ethernet + Wi-Fi idle) | 0.4 W | 1.0 W (Wi-Fi TX bursts) |
+| LAN8720A | 0.2 W | 0.25 W |
+| CH340C, LEDs, INA180, sensors | 0.05 W | 0.1 W |
+| Valve, running (24 V × ~60–80 mA) | 1.5–2 W | 3 W |
+| Valve, **inrush** (24 V × ≤300 mA for 1–2 min, PTC element) | – | 7.2 W |
+| Boost/buck losses (~85–90 %) | 0.4 W | 1.4 W |
+| **Total** | **~2.5–3 W** | **~10.9 W** |
+
+This fits within Class 0/3, but the inrush case leaves little margin. Check
+the actuator datasheet you choose (e.g. Danfoss TWA-A 24 V: 2 W, ≤250 mA inrush;
+Möhlenhoff Alpha 5 24 V: 1 W, ≤300 mA for < 2 min). Do not hang more than one
+actuator on J2 without moving to 802.3at (Ag5300/Ag5400 series) or soft-starting
+in firmware with PWM.
+
+## 4. Ethernet
+
+* **LAN8720A** in *REF_CLK-in* mode. The ESP32 generates 50 MHz from its APLL on
+  **GPIO17** (`ETH_CLOCK_GPIO17_OUT`), and that drives XTAL1/CLKIN through R15 33 Ω.
+  This avoids putting a 50 MHz oscillator on GPIO0 (a boot strap). The same
+  arrangement is used by the Olimex ESP32-POE.
+* Straps: **PHYAD0 = 0** (R16 pull-down) → PHY address 0. **nINTSEL = 1**: LED2
+  is wired active-low from 3V3, which pulls the pin up and selects REF_CLK-in.
+  **REGOFF = 0**: LED1 is wired active-high to GND, so the internal 1.2 V
+  regulator is on (VDDCR gets 1 µF + 470 pF). MODE[2:0] uses the internal
+  pull-ups = 111 (auto-negotiation, all modes).
+* The magnetics' PHY-side centre taps (TCT/RCT) and the four 49.9 Ω line
+  terminations go to 3V3 through ferrite FB1, as in Microchip's LAN8720
+  reference design. VDD1A/VDD2A get their own ferrite (FB2).
+* **nRST** = IO5, with a 10k pull-up and 100 nF. Firmware pulses it after the
+  RMII clock starts. In ESPHome, set it as `power_pin`.
+
+## 5. ESP32 pin map
+
+| GPIO | Function | Notes |
+|---|---|---|
+| 0 | BOOT button / auto-reset | strap, pulled up |
+| 1 / 3 | UART0 TX / RX → CH340C | |
+| 2 | Status LED (blue) | strap: LED to GND keeps it low ✓ |
+| 4 | User button (active low) | manual override |
+| 5 | PHY nRST | |
+| 12 | **not connected** | flash-voltage strap, must be low at boot |
+| 13 | BOOST_EN (24 V boost enable) | 100k pull-down |
+| 14 / 15 / 16 / 39 | Expansion header J5 | e.g. I2C SDA=16, SCL=14 |
+| 17 | RMII 50 MHz clock out | |
+| 18 / 23 | MDIO / MDC | |
+| 19 / 22 / 21 | RMII TXD0 / TXD1 / TX_EN | fixed by EMAC |
+| 25 / 26 / 27 | RMII RXD0 / RXD1 / CRS_DV | fixed by EMAC |
+| 32 | VALVE_EN (MOSFET gate) | 100k pull-down: valve OFF at reset |
+| 33 | 1-Wire DQ | 4.7k pull-up |
+| 34 | VALVE_ISENSE (ADC1_6) | 5 V/A |
+| 35 | V24_SENSE (ADC1_7) | ÷11 |
+| 36 (VP) | V12_SENSE (ADC1_0) | ×22/122 |
+
+All analog inputs are on ADC1, so they keep working while Wi-Fi is on.
+
+## 6. Valve driver
+
+* **Q3 Si2318CDS** (40 V, 42 mΩ at 4.5 V, specified at 2.5 V Vgs) as a
+  low-side switch. R29 100 Ω gate resistor, R30 100k pull-down.
+* **D8 SS14** freewheels the cable and any inductive load. **D7 SMAJ26CA**
+  clamps transients. **F1** is a 1812 PTC, I_hold 0.5 A, V_max ≥ 30 V.
+* **R31 0.1 Ω + U8 INA180A2 (×50)** gives 5 V/A into IO34 through an RC filter
+  (1k/100n). A 300 mA inrush reads 1.5 V, and the ~70 mA running current reads
+  0.35 V. Firmware can detect:
+  * **open circuit** (valve unplugged or failed): < 10 mA after 5 s on
+  * **short / stuck**: > 450 mA (the PTC will also trip)
+  * the PTC heating curve, as a sanity check that the actuator is warming
+* **D9 + R33** is an "energised" LED across the load. It draws 2 mA, which is
+  below the open-circuit threshold.
+* Thermal actuators don't need PWM. IO32 can still PWM (≤ 1 kHz) to cut
+  holding power, or to soft-start and limit inrush.
+
+> J2 polarity: pin 1 = +24 V, pin 2 = switched return. Thermal actuators aren't
+> polarised, but other 24 V DC loads may be.
+
+## 7. Temperature input
+
+* **J3**: 1 = 3V3 (via PTC F2, 100 mA), 2 = DQ, 3 = GND. DS18B20 in powered (3-wire) mode.
+* R34 4.7k pull-up on the bus side, R35 22 Ω series to IO33, PESD5V0S1BL ESD
+  diodes on DQ and 3V3.
+* Several sensors can share the bus (e.g. room air + flow pipe). For long
+  runs (> 10 m) use twisted pair and consider dropping R34 to 2.2k.
+
+## 8. PCB layout guidance
+
+The generated `RadBoard.kicad_pcb` is **placed but not routed**. It's a
+starting point: outline 125 × 90 mm, M3 holes, GND pours, keep-outs. Before
+routing:
+
+1. **Isolation.** Keep the PoE line side (J1 power pins, D1, C1, C13, U1 VIN
+   row) left of the `ISOLATION_1500V` rule area. Only U1, C14 and R9 may
+   bridge it. Hold ≥ 2.5 mm creepage, or ≥ 3 mm if you can. Don't pour GND
+   on the primary side.
+2. **Antenna.** The ESP32 antenna end sits at the top edge over the
+   `ANTENNA_KEEPOUT` area. Put no copper on any layer under it, and keep the
+   metal enclosure/radiator away from it (or use the -32UE with an external
+   antenna).
+3. **RMII.** Keep it under ~50 mm, on one layer over solid GND. Put R15 next
+   to the ESP32 IO17 pin. Keep TXD/RXD groups length-matched to ±5 mm.
+4. **Ethernet pairs.** Route TXP/TXN and RXP/RXN as 100 Ω differential pairs
+   from the PHY to J1. Place the 49.9 Ω terminations close to the PHY.
+5. **Switchers.** Keep the MT3608 loop (C8 → L2 → U3 SW → D4 → C9/C10 → GND)
+   and the AP63203 loop tight. Run SW nodes short, with no other traces under
+   them.
+6. **Valve current.** Use ≥ 0.6 mm traces for 24 V, VALVE_P/N and the shunt
+   path. Kelvin-connect R31 to U8 (IN+ at R31's top pad, IN- at R31's GND pad).
+7. **Thermal.** The Ag9912 module and boost dissipate ~1 W at full load.
+   Leave copper around them and don't box the board in airtight.
+8. Consider shrinking the board. The primary side has spare room, and a
+   4-layer stack-up (signal/GND/power/signal) makes the RMII and diff pairs
+   much easier.
+
+`gen_pcb.py` only creates the first placement. After that, edit the PCB in
+KiCad and use **Update PCB from Schematic** (F8). Don't re-run the generator,
+or you'll overwrite your layout.
+
+## 9. Before you order: things to verify
+
+These come from library symbols, footprints or memory, and have **not** been
+checked against a datasheet in this repo:
+
+- [ ] **Ag9912LP pinout and footprint.** The KiCad library only has the
+      Ag9905LP symbol/footprint, used here. The Ag99xx family shares the LP
+      pinout, but confirm it, plus the minimum output capacitance (C2) and
+      whether the ADJ pin needs a resistor.
+- [ ] **ARJP11A LED pin polarity** (11–14), and that the LED anodes/cathodes are
+      separate pins as the KiCad symbol shows.
+- [ ] AP63203 inductor value (4.7 µH used) against the datasheet table for 3.3 V.
+- [ ] L2 saturation current ≥ 2 A at 22 µH (SRN6045TA-220M or equivalent).
+- [ ] F1 PTC part number with V_max ≥ 30 V and I_hold 0.5 A in 1812.
+- [ ] Terminal-block wire-entry direction (check in the 3D viewer; it should face the board edge).
+- [ ] ERC in KiCad 8/9. The files were generated and connectivity-checked
+      with KiCad 7, whose CLI has no ERC.
+
+## 10. Bring-up order
+
+1. With no PoE: plug in USB-C. You should see 3.3 V and the green LED, and the
+   CH340 should enumerate. Flash the ESPHome config.
+2. Check the Ethernet link LEDs with a non-PoE switch (USB power).
+3. Connect a PoE switch with nothing on J2. Check 12 V, then enable the boost
+   from firmware and check 24 V (V24_SENSE should read ~2.18 V).
+4. Fit a 120 Ω/5 W resistor on J2 (200 mA) and check the current-sense
+   reading (~1.0 V on IO34).
+5. Fit the actuator and DS18B20, then run the thermostat.

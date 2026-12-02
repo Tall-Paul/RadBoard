@@ -1,0 +1,12 @@
+# KiCad
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.lck
+_autosave-*
+hardware/tools/RadBoard.net
+# Python
+__pycache__/
+# ESPHome
+firmware/esphome/.esphome/
+firmware/esphome/secrets.yaml
