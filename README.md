@@ -4,7 +4,9 @@ An ESP32 board that controls a **24 V thermal radiator valve**, reads **DS18B20*
 temperature sensors, and gets **both power and network from one PoE cable**
 (IEEE 802.3af).
 
-![PCB placement](docs/img/pcb-placement.png)
+![RadBoard 3D render](docs/img/render-3d.png)
+
+<sub>3D render of the placed (not yet routed) board. U1 (Ag9912) and J1 (RJ45 magjack) are placeholder blocks because KiCad has no 3D model for them. More views: [connector side](docs/img/render-3d-connectors.png), [top](docs/img/render-top.png), [placement plot](docs/img/pcb-placement.png).</sub>
 
 | | |
 |---|---|

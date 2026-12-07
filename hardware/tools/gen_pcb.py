@@ -150,10 +150,12 @@ footprints["U5"].SetOrientationDegrees(0)
 footprints["U5"].SetPosition(V(mod_x + 9.05, 15.79))
 
 # Field connectors on the right edge, USB-C on the bottom edge.
-for ref, y in (("J2", 10), ("J3", 31)):
-    place(ref, 0, 0, 0)
+# Rotated 90 deg so the wire entries face out over the right-hand edge.
+TB_ROT = 90
+for ref, y in (("J2", 10), ("J3", 27)):
+    place(ref, 0, 0, TB_ROT)
     bx0, by0, bx1, by1 = bbox(footprints[ref])
-    place(ref, W - (bx1 - bx0) - 0.3, y, 0)
+    place(ref, W - (bx1 - bx0) - 0.3, y, TB_ROT)
 place("J6", 50, H - 9.5, 0)
 for ref, (x, y) in {"H1": (1.5, PRI_Y + 3), "H2": (W - 8.0, 1.0),
                     "H3": (1.5, H - 8.0), "H4": (W - 8.0, H - 8.0)}.items():
@@ -173,7 +175,7 @@ pack(["C2", "C34", "L2", "D4", "D2", "D3", "C3", "C8", "U3", "R1", "R2", "R3", "
 pack(["C24", "C25", "R21", "C26", "R22", "R24", "R23", "D6"], (64.5, 26.5, 82, 41))
 pack(["F1", "D7", "D8", "Q3", "R29", "R30", "R31", "U8", "C28", "R32", "C29", "R33", "D9"],
      (68, 7.5, W - 13, 26))
-pack(["F2", "R34", "R35", "C30", "D10", "D11"], (68, 43, W - 1, 52))
+pack(["F2", "R34", "R35", "C30", "D10", "D11"], (68, 45, W - 1, 54))
 pack(["U7", "U6", "R25", "R26", "C27", "Q1", "Q2", "R27", "R28"], (49, 42, 67, H - 11))
 pack(["SW1", "SW2", "SW3", "J5"], (68, 54, W - 9, H - 1), gap=1.5, rot=90)
 

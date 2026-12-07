@@ -199,7 +199,7 @@ checked against a datasheet in this repo:
 - [ ] AP63203 inductor value (4.7 µH used) against the datasheet table for 3.3 V.
 - [ ] L2 saturation current ≥ 2 A at 22 µH (SRN6045TA-220M or equivalent).
 - [ ] F1 PTC part number with V_max ≥ 30 V and I_hold 0.5 A in 1812.
-- [ ] Terminal-block wire-entry direction (check in the 3D viewer; it should face the board edge).
+- [x] Terminal-block wire-entry direction: checked in the 3D render, J2/J3 now face the right-hand edge.
 - [ ] ERC in KiCad 8/9. The files were generated and connectivity-checked
       with KiCad 7, whose CLI has no ERC.
 
