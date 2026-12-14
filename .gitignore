@@ -15,3 +15,5 @@ hardware/tools/render/package-lock.json
 hardware/tools/render/models
 hardware/tools/render/scene.json
 hardware/tools/render/F.*.svg
+hardware/logs/
+hardware/freerouting.json

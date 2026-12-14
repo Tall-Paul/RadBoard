@@ -6,7 +6,7 @@ temperature sensors, and gets **both power and network from one PoE cable**
 
 ![RadBoard 3D render](docs/img/render-3d.png)
 
-<sub>3D render of the placed (not yet routed) board. U1 (Ag9912) and J1 (RJ45 magjack) are placeholder blocks because KiCad has no 3D model for them. More views: [connector side](docs/img/render-3d-connectors.png), [top](docs/img/render-top.png), [placement plot](docs/img/pcb-placement.png).</sub>
+<sub>3D render of the routed board. U1 (Ag9912) and J1 (RJ45 magjack) are placeholder blocks because KiCad has no 3D model for them. More views: [connector side](docs/img/render-3d-connectors.png), [top](docs/img/render-top.png), [copper plot, both layers](docs/img/pcb-routed.png).</sub>
 
 | | |
 |---|---|
@@ -24,7 +24,7 @@ temperature sensors, and gets **both power and network from one PoE cable**
 hardware/
   RadBoard.kicad_pro / .kicad_sch   KiCad project, root sheet
   power|ethernet|mcu|usb|valve|sensor.kicad_sch
-  RadBoard.kicad_pcb                100 x 80 mm, placed, NOT routed (starting point)
+  RadBoard.kicad_pcb                100 x 80 mm, 2-layer, autorouted, DRC-clean
   RadBoard.kicad_dru                custom DRC rule: 2.5 mm PoE isolation clearance
   bom/RadBoard-BOM.csv              grouped BOM with suggested part numbers
   output/RadBoard-schematic.pdf     schematic PDF for review
@@ -35,7 +35,10 @@ firmware/esphome/radboard.yaml      ESPHome config (validated with ESPHome 2026.
 
 ## Status
 
-**Rev A: schematic complete, PCB placed but not routed.** Not built or tested.
+**Rev A: schematic complete, PCB autorouted (2-layer, 0 DRC errors, 0 unconnected).**
+Not built or tested. The routing is a machine first pass: hand-review the Ethernet
+diff pairs, RMII lengths, switcher loops and the PoE corner before ordering
+([docs/design.md §8](docs/design.md#8-pcb-layout-and-routing)).
 Read [docs/design.md §9](docs/design.md#9-before-you-order-things-to-verify)
 for the items to check against datasheets before you order.
 
@@ -50,6 +53,14 @@ and its pin-to-net map is listed there. You can:
   ```sh
   hardware/tools/build.sh          # schematic, project, BOM, PDF, connectivity check
   hardware/tools/build.sh --pcb    # ALSO regenerates the PCB placement (overwrites the layout!)
+  ```
+  Routing is a separate step (needs Java and the
+  [Freerouting 1.9.0](https://github.com/freerouting/freerouting/releases/tag/v1.9.0) jar,
+  plus `xvfb-run` on a headless machine):
+  ```sh
+  /usr/bin/python3 hardware/tools/autoroute.py freerouting-1.9.0.jar   # route from scratch (~5 min)
+  /usr/bin/python3 hardware/tools/stitch.py                            # GND stitching vias
+  /usr/bin/python3 hardware/tools/drc.py                               # DRC summary
   ```
   `check_netlist.py` compares the connectivity KiCad extracts from the drawn
   schematic with the intended netlist, so a broken label or stub shows up straight away.

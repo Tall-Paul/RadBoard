@@ -148,42 +148,79 @@ All analog inputs are on ADC1, so they keep working while Wi-Fi is on.
 * Several sensors can share the bus (e.g. room air + flow pipe). For long
   runs (> 10 m) use twisted pair and consider dropping R34 to 2.2k.
 
-## 8. PCB layout guidance
+## 8. PCB layout and routing
 
-The generated `RadBoard.kicad_pcb` is **placed but not routed**. It's a
-starting point: a **100 × 80 mm** outline (inside JLCPCB's cheapest ≤ 100 × 100 mm
-tier), 4 × M3 holes, GND pours, keep-outs. Before routing:
+`RadBoard.kicad_pcb` is **placed and autorouted**: a **100 × 80 mm** 2-layer
+board (inside JLCPCB's cheapest ≤ 100 × 100 mm tier), 4 × M3 holes, GND pours on
+both layers stitched with vias, and keep-outs. The routing is a machine first
+pass that passes DRC. **Review it in KiCad before ordering** (see the list at the
+end of this section).
 
-1. **Isolation.** The PoE line side is the top-left corner (J1, D1, C1, U1's
-   VIN row), marked with a dashed silkscreen line. The GND pours stay out of
-   it. `RadBoard.kicad_dru` adds a DRC rule: the **PoE** net class
-   (POE_VP/POE_VN) must keep ≥ 2.5 mm from every other net. Pads inside J1
-   are exempt, since the jack's own pin spacing is the manufacturer's
-   isolation design. The Ethernet pairs and the CHASSIS/Bob Smith nets may
-   cross the line, because their isolation is inside the magjack and the 2 kV
-   caps.
+How it's produced (all scripted, KiCad 7 + Freerouting 1.9.0, see
+`hardware/tools/`):
+
+1. `gen_pcb.py`: placement, outline, pours, keep-outs (only for a fresh start,
+   because it overwrites the board).
+2. `autoroute.py <freerouting-1.9.0.jar>`: removes all tracks, adds a few locked
+   pre-routes around J1, exports a Specctra DSN with the extra PoE rules, routes
+   it headless with Freerouting, and imports the result.
+3. `stitch.py`: GND stitching vias that tie the F.Cu and B.Cu pours into solid
+   planes.
+4. `drc.py`: DRC summary. Expect 0 clearance errors and 0 unconnected items.
+   The remaining warnings are footprint-library notes (no `fp-lib-table` in
+   the repo), silkscreen overlaps and a few starved thermal reliefs.
+
+Design rules and decisions:
+
+1. **Isolation.** The PoE line side is the top-left corner (J1, D1, C1, C13,
+   U1's VIN row), marked with a dashed silkscreen line. The GND pours stay out
+   of it. `RadBoard.kicad_dru` adds a DRC rule: the **PoE** net class
+   (POE_VP, POE_VN, and BOB_SMITH, which sits on the cable side of the 2 kV Bob
+   Smith capacitor C13) must keep ≥ 2.5 mm from every other net. Pads inside
+   J1's courtyard are exempt, since the jack's own pin spacing is the
+   manufacturer's isolation design. The autorouter gets the same rule as a
+   class-to-class clearance (2.55 mm).
+   - J1's pitch (2.54 mm) is below that, so the line-side pins leave the pin
+     field through short **locked pre-routes**:
+     - POE_VP and POE_VN stubs;
+     - BOB_SMITH all the way to C13 on B.Cu;
+     - the ETH_RXN escape up the channel between the pin columns;
+     - the CT pin-to-pin link.
+     Don't move these without re-checking the clearance.
+   - The 2.5 mm is a same-layer (creepage) rule. A few isolated-side tracks
+     cross under line-side copper on the other layer, relying on the 1.6 mm of
+     FR-4 as solid insulation. That's well beyond what 1500 V functional
+     isolation needs, but if you want zero overlap, reroute those by hand.
 2. **Antenna.** The ESP32 antenna end sits at the top edge over the
-   `ANTENNA_KEEPOUT` area. Put no copper on any layer under it, and keep the
-   metal enclosure/radiator away from it (or use the -32UE with an external
+   `ANTENNA_KEEPOUT` area. There's no copper on any layer under it. Keep the
+   metal enclosure and radiator away from it (or use the -32UE with an external
    antenna).
-3. **RMII.** Keep it under ~50 mm, on one layer over solid GND. Put R15 next
-   to the ESP32 IO17 pin. Keep TXD/RXD groups length-matched to ±5 mm.
-4. **Ethernet pairs.** Route TXP/TXN and RXP/RXN as 100 Ω differential pairs
-   from the PHY to J1. Place the 49.9 Ω terminations close to the PHY.
+3. **RMII.** Keep it short and over solid GND. R15 (the 50 MHz clock series
+   resistor) should be near the ESP32 IO17 pin. **The autorouter does not
+   length-match.** Check the clock and the TXD/RXD groups (±5 mm) and tidy them.
+4. **Ethernet pairs.** These should be 100 Ω differential pairs from the PHY
+   to J1, with the 49.9 Ω terminations close to the PHY. The autorouter routes
+   them as individual nets, so **re-route TXP/TXN and RXP/RXN as coupled pairs
+   by hand** (KiCad's diff-pair router, Ethernet net class).
 5. **Switchers.** Keep the MT3608 loop (C8 → L2 → U3 SW → D4 → C9/C10 → GND)
    and the AP63203 loop tight. Run SW nodes short, with no other traces under
-   them.
-6. **Valve current.** Use ≥ 0.6 mm traces for 24 V, VALVE_P/N and the shunt
-   path. Kelvin-connect R31 to U8 (IN+ at R31's top pad, IN- at R31's GND pad).
+   them. Check the autorouted SW_24V/SW_3V3 nodes and shorten them if needed.
+6. **Valve current.** The Power net class is 0.5 mm, which is plenty for the
+   ~0.3 A valve current. Kelvin-connect R31 to U8 (IN+ at R31's top pad, IN- at
+   R31's GND pad) and check the autorouter didn't share that path.
 7. **Thermal.** The Ag9912 module and boost dissipate ~1 W at full load.
    Leave copper around them and don't box the board in airtight.
-8. Routing 2-layer at this density is doable but tight around the ESP32 and
-   PHY. A 4-layer stack-up (signal/GND/power/signal) makes the RMII and diff
-   pairs much easier, for a small extra cost at JLCPCB.
+8. **4-layer option.** A 4-layer stack-up (signal/GND/power/signal) makes the
+   RMII and diff pairs much easier, for a small extra cost at JLCPCB.
 
-`gen_pcb.py` only creates the first placement. After that, edit the PCB in
-KiCad and use **Update PCB from Schematic** (F8). Don't re-run the generator,
-or you'll overwrite your layout.
+Hand-review checklist for the autorouted board: Ethernet diff pairs (item 4),
+RMII lengths and the 50 MHz clock (item 3), switcher loops (item 5), the
+shunt Kelvin connection (item 6), and the PoE corner (item 1). Re-run
+`tools/drc.py` after any edit.
+
+`gen_pcb.py` only creates the first placement, and `autoroute.py` re-routes
+from scratch, discarding hand edits. Once you start hand-editing, work in KiCad
+(**Update PCB from Schematic**, F8) and stop re-running the scripts.
 
 ## 9. Before you order: things to verify
 

@@ -12,4 +12,6 @@ npm install && npm run render           # writes docs/img/render-*.png
   so they are drawn as plain placeholder blocks of roughly the right size.
 * U4, U5, F1 and J6 have no model for their exact footprint, so `prep.py`
   substitutes the nearest library model (same package/body, render only).
-* The board is unrouted, so the render shows pads, silkscreen and GND pour, but no tracks.
+* Copper (tracks, pours, vias) comes from the F.Cu layer SVG, under the solder-mask tint.
+* If `npm install` pulls a Playwright whose browser isn't installed, run with the
+  system Playwright instead: `NODE_PATH=$(npm root -g) npm run render`.

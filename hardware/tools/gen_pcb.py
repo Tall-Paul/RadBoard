@@ -39,6 +39,7 @@ comps = {c["ref"]: c for c in json.load(open(os.path.join(HERE, "netlist.json"))
 # exported schematic netlist so "Update PCB from Schematic" is a no-op.
 sys.path.insert(0, HERE)
 from sexpr import parse, find, find_all  # noqa: E402
+from pcbio import save_board  # noqa: E402
 
 _net = parse(open(os.path.join(HERE, "RadBoard.net")).read())
 kicad_name = {}
@@ -162,12 +163,22 @@ for ref, (x, y) in {"H1": (1.5, PRI_Y + 3), "H2": (W - 8.0, 1.0),
     place(ref, x, y)
 
 # ----------------------------------------------------------- small blocks
-pack(["D1", "C1", "C13"], (1, 22, ISO_X - ISO_W / 2, PRI_Y - 1.5))
+# Line-side TVS/cap and the Bob Smith cap sit between J1 and U1's VIN pins so all
+# PoE-potential copper stays in one cluster; the strip left of them (x < ~7.5) is
+# kept clear so J1's LED/GND pins and the shield can leave the corner >= 2.5 mm
+# away from it.
+pack(["C1", "D1"], (14.3, 21.0, 21.3, PRI_Y - 1.4), gap=0.5, rot=90)
+pack(["C13"], (7.6, 25.6, 14.0, PRI_Y - 1.2), rot=180)   # pin 1 (BOB) right, pin 2 (CHASSIS) left
 # Chassis bleed parts sit on the boundary under J1's shield pins (CHASSIS <-> GND).
 pack(["C14", "R9"], (12, PRI_Y + 1.5, 30, PRI_Y + 9), rot=90)
-pack(["U4", "R10", "R11", "R12", "R13", "FB1", "C15", "C16", "FB2", "C17", "C18", "C19",
-      "C20", "C21", "C22", "R14", "R16", "R17", "R18", "C23", "R19", "R20", "R15"],
-     (ISO_X + 9, 26.5, 64, 41))
+# Ethernet PHY: U4 in the middle of its area with a clear ring for fan-out, the
+# strip under the ESP32's bottom pin row left empty, line-side termination/CT
+# parts (towards J1) on the left, decoupling and strap/RMII parts on the right.
+place("U4", 44.6, 30.6)
+pack(["R10", "R11", "R12", "R13", "FB1", "R15"], (ISO_X + 9, 28.6, 43.4, 41), gap=0.6)
+pack(["C15", "C16", "FB2", "C17", "C18", "C19", "C20", "C21", "C22", "R14", "R16", "R17", "R18", "C23"],
+     (51.0, 28.6, 64, 41), gap=0.6)
+pack(["R19", "R20"], (43.4, 37.6, 51.0, 41), gap=0.6)
 pack(["C2", "C34", "L2", "D4", "D2", "D3", "C3", "C8", "U3", "R1", "R2", "R3", "C9", "C10",
       "U2", "C4", "C5", "L1", "C6", "C7", "R8", "D5",
       "R4", "R5", "C11", "R6", "R7", "C12"],
@@ -219,6 +230,7 @@ def poly_zone(pts, layer=None, net_name=None, keepout=False, name="", layers=Non
         z.SetNet(net(net_name))
         z.SetLocalClearance(mm(0.3))
         z.SetMinThickness(mm(0.25))
+        z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
     if name:
         z.SetZoneName(name)
@@ -276,10 +288,10 @@ ds.m_ViasMinSize = mm(0.5)
 ds.m_MinThroughDrill = mm(0.2)   # ESP32/LAN8720 footprints use 0.2 mm thermal vias
 ds.SetCopperLayerCount(4 if os.environ.get("RADBOARD_4LAYER") else 2)
 
-board.Save(OUT)
+save_board(board, OUT)
 # Re-load from disk before filling: the filler needs a fully initialised board.
 board = pcbnew.LoadBoard(OUT)
 board.BuildConnectivity()
 pcbnew.ZONE_FILLER(board).Fill(board.Zones())
-board.Save(OUT)
+save_board(board, OUT)
 print("wrote", OUT, "footprints:", len(footprints), "nets:", len(nets))
