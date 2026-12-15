@@ -1,0 +1,57 @@
+* RadBoard 3.3 V buck (AP63203, U2) from VSYS.
+* Behavioural switching model: 1.1 MHz PWM, ~80/60 mOhm switches (synchronous),
+* soft-started reference, voltage-mode PI loop. The real chip is peak-current
+* mode with internal compensation and reacts faster than this model, so the
+* load-step dip here is a pessimistic bound. Start-up, ripple, inductor peak
+* current and dropout (USB-only supply) are the useful outputs.
+.include models.lib
+.param VIN=12 TEN=0.2m TSS=2m TSTEP=4m KI=30000 KP=0.5 ILOAD1=0.08 ILOAD2=0.55
+.param TS={1/1.1Meg}
+* 12 V (or 5 V USB) through the OR-ing Schottky (D2 / D3)
+Vin vin_src 0 {VIN}
+Rsrc vin_src vin_d 0.05
+D2 vin_d vsys SS14
+C4 vsys 0 8u
+* power stage: synchronous buck = ideal switch to vin or gnd
+Vsense sw_in sw 0
+S1 vsys sw_in gate 0 SWH
+S2 sw_in 0 gaten 0 SWL
+.model SWH SW(Vt=0.5 Vh=0.05 Ron=0.08 Roff=10Meg)
+.model SWL SW(Vt=0.5 Vh=0.05 Ron=0.06 Roff=10Meg)
+* sync FET body diode
+Dbody 0 sw_in SS14
+L1 sw lo 4.7u
+Rdcr lo v33 0.06
+C6 v33 c6 13u
+Resr6 c6 0 5m
+C7 v33 c7 13u
+Resr7 c7 0 5m
+* ESP32 + PHY load: 80 mA idle, Wi-Fi TX burst to 550 mA at TSTEP for 1 ms
+Iload v33 0 PWL(0 0 {TEN} 0 {TEN+TSS} {ILOAD1} {TSTEP} {ILOAD1} {TSTEP+1u} {ILOAD2} {TSTEP+1m} {ILOAD2} {TSTEP+1m+1u} {ILOAD1})
+* controller (fb = Vout, ref ramps to 3.3 V)
+Vsaw saw 0 PULSE(0 1 0 {0.98*TS} {0.01*TS} 0 {TS})
+Ben en 0 V = time > {TEN} ? 1 : 0
+Bref ref 0 V = V(en)*3.3*min(1, max(0, (time-{TEN})/{TSS}))
+Gint 0 integ cur = {KI}*(V(ref)-V(v33))*V(en)
+Cint integ 0 1
+Rint integ 0 1G
+Bduty duty 0 V = V(en)*max(0, min(0.98, V(integ)/max(V(vsys),1) + {KP}*(V(ref)-V(v33))))
+Bgate gate 0 V = (V(duty) > V(saw)) && (i(Vsense) < 3.5) ? 1 : 0
+Bgaten gaten 0 V = V(en)*(1 - V(gate))
+.tran 10n 6m 0 20n uic
+.control
+run
+meas tran vsys_avg  AVG v(vsys) FROM=3.5m TO=3.9m
+meas tran v33_ss    AVG v(v33) FROM=3.5m TO=3.9m
+meas tran v33_pk_su MAX v(v33) FROM=0 TO=3.9m
+meas tran v33_rmax  MAX v(v33) FROM=3.6m TO=3.9m
+meas tran v33_rmin  MIN v(v33) FROM=3.6m TO=3.9m
+meas tran v33_dip   MIN v(v33) FROM=4m TO=4.5m
+meas tran v33_os    MAX v(v33) FROM=5m TO=6m
+meas tran il_pk     MAX i(Vsense) FROM=0 TO=6m
+meas tran t_up      WHEN v(v33)=3.0 RISE=1
+linearize v(v33) v(vsys) i(Vsense)
+wrdata buck.dat v(v33) v(vsys) i(Vsense)
+quit
+.endc
+.end

@@ -1,0 +1,67 @@
+* RadBoard 24 V boost (MT3608, U3) with the PoE 12 V rail it runs from.
+* Behavioural switching model: 1.2 MHz PWM, 80 mOhm switch, 4 A peak current
+* limit, max duty 90 %, soft-started reference. The real chip is current-mode
+* with its own compensation: start-up/ripple/stress numbers are meaningful,
+* the load-step recovery is a conservative (slower) estimate.
+.include models.lib
+.param T12=2m TEN=5m TLOAD=9m TOFF=12m TSS=1m ILIM12=1.5 KI=2600 KP=0.3
+.param TS={1/1.2Meg}
+* Ag9912 12 V output: soft-started, current-limited at ILIM12
+B12 0 p12 I = min({ILIM12}, max(0, (12*min(1,time/{T12}) - V(p12))/0.02))
+C2 p12 c2 220u
+Resr2 c2 0 0.08
+C3 p12 0 10u
+* rest of the board on 12 V: ~1.2 W via the 3.3 V buck (constant power)
+Bsys p12 0 I = 1.2/max(V(p12),3)*min(1,V(p12)/3)
+C8 p12 0 18u
+* boost power stage
+Vsense p12 l_in 0
+L2 l_in lx 22u
+Rdcr lx sw 0.1
+S1 sw 0 gate 0 SWM
+.model SWM SW(Vt=0.5 Vh=0.05 Ron=0.08 Roff=10Meg)
+D4 sw p24 SS34
+C9 p24 0 6u
+C10 p24 0 6u
+C34 p24 c34 47u
+Resr34 c34 0 0.4
+R2 p24 fb 390k
+R3 fb 0 10k
+* valve load (thermal actuator, cold) switched on at TLOAD, off at TOFF
+Sload p24 vl ld 0 SWL
+.model SWL SW(Vt=0.5 Vh=0.1 Ron=0.15 Roff=10Meg)
+Vld ld 0 PULSE(0 1 {TLOAD} 1u 1u {TOFF-TLOAD} 1)
+Rvalve vl lvm 80
+Lvalve lvm 0 5u
+* controller
+Vsaw saw 0 PULSE(0 1 0 {0.98*TS} {0.01*TS} 0 {TS})
+Ben en 0 V = time > {TEN} ? 1 : 0
+Bref ref 0 V = V(en)*0.6*min(1, max(0, (time-{TEN})/{TSS}))
+Gint 0 integ cur = {KI}*(V(ref)-V(fb))*V(en)
+Cint integ 0 1
+Rint integ 0 1G
+Bduty duty 0 V = V(en)*max(0, min(0.9, V(integ) + {KP}*(V(ref)-V(fb))))
+Bgate gate 0 V = (V(duty) > V(saw)) && (i(Vsense) < 4) ? 1 : 0
+.tran 10n 14m 0 20n uic
+.control
+run
+meas tran v24_off   AVG v(p24) FROM=4.5m TO=5m
+meas tran v24_pk_pu MAX v(p24) FROM=0 TO=5m
+meas tran il_pk_pu  MAX i(Vsense) FROM=0 TO=5m
+meas tran v12_min   MIN v(p12) FROM=3m TO=14m
+meas tran il_pk_ss  MAX i(Vsense) FROM=5m TO=8.9m
+meas tran v24_pk_ss MAX v(p24) FROM=5m TO=8.9m
+meas tran v24_nl    AVG v(p24) FROM=8m TO=8.9m
+meas tran v24_ld    AVG v(p24) FROM=11m TO=11.9m
+meas tran v24_rip_max MAX v(p24) FROM=11.5m TO=11.9m
+meas tran v24_rip_min MIN v(p24) FROM=11.5m TO=11.9m
+meas tran v24_sag   MIN v(p24) FROM=9m TO=11m
+meas tran il_pk_ld  MAX i(Vsense) FROM=9m TO=12m
+meas tran il_avg_ld AVG i(Vsense) FROM=11m TO=11.9m
+meas tran v24_os    MAX v(p24) FROM=12m TO=14m
+meas tran iin12_pk  MAX i(Vsense) FROM=0 TO=14m
+linearize v(p24) v(p12) i(Vsense)
+wrdata boost.dat v(p24) v(p12) i(Vsense)
+quit
+.endc
+.end

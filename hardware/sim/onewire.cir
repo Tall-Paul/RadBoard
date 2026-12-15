@@ -1,0 +1,51 @@
+* DS18B20 1-Wire bus: R34 4k7 pull-up on OW_DQ (J3 side), R35 22R to IO33,
+* D10 ESD diode, cable to the sensor(s). Read-1 slot: the ESP32 pulls the bus
+* low for 3 us and releases; the line must be back above the ESP32's VIH
+* (0.75 x 3.3 = 2.475 V) before it samples, ~13-15 us after the falling edge.
+* Cable: LEN metres of twisted pair, 10 RLC sections (50 pF/m, 0.5 uH/m, 0.1 ohm/m).
+.include models.lib
+.param LEN=10 NS=10 SEGC={50p*LEN/10} SEGL={0.5u*LEN/10} SEGR={0.1*LEN/10}
+V33 v33 0 3.3
+R34 v33 ow_dq 4.7k
+R35 ow_dq onewire 22
+* ESP32 IO33: ~5 pF pin, open-drain pull-down (~30 ohm) 0-3 us
+Cpin onewire 0 5p
+Sio onewire 0 drv 0 SWO
+.model SWO SW(Vt=0.5 Vh=0.1 Ron=30 Roff=100Meg)
+Vdrv drv 0 PULSE(0 1 5u 10n 10n 3u 70u)
+* D10 bidirectional ESD diode (~35 pF)
+D10a ow_dq d10m ESD5V
+D10b 0 d10m ESD5V
+* cable sections
+.subckt seg a b
+R1 a m {SEGR}
+L1 m b {SEGL}
+C1 b 0 {SEGC}
+.ends
+X1 ow_dq n1 seg
+X2 n1 n2 seg
+X3 n2 n3 seg
+X4 n3 n4 seg
+X5 n4 n5 seg
+X6 n5 n6 seg
+X7 n6 n7 seg
+X8 n7 n8 seg
+X9 n8 n9 seg
+X10 n9 far seg
+* DS18B20 input (~10 pF each, 2 sensors)
+Cds far 0 20p
+.tran 2n 80u
+.control
+run
+meas tran t_fall WHEN v(onewire)=1.65 FALL=1
+meas tran t_vih WHEN v(onewire)=2.475 RISE=1
+meas tran t_far WHEN v(far)=2.475 RISE=1
+let t_rise_us = (t_vih - t_fall)*1e6
+print t_rise_us
+meas tran v_undershoot MIN v(onewire) FROM=8u TO=40u
+meas tran v_overshoot MAX v(onewire) FROM=5u TO=40u
+linearize v(onewire) v(far)
+wrdata onewire.dat v(onewire) v(far)
+quit
+.endc
+.end

@@ -1,0 +1,69 @@
+* Fault: valve terminals (J2) shorted, valve switched on.
+* Average (non-switching) model of the power path: Ag9912 12 V (current
+* limited at ILIM12) -> C2/C3 -> D2 -> VSYS -> 3.3 V buck (constant-power,
+* drops out below ~3.6 V) -> ESP32 load; and 12 V -> L2 -> D4 -> +24 V caps ->
+* F1 -> short -> Q3 -> R31. The boost is off (BOOST_EN low): with it on, the
+* L2/D4 path still conducts directly from 12 V, so the fault current is the same.
+* The ESP32 browns out below 2.43 V; its pins then float and R30 turns Q3 off.
+* The PTC (F1) is modelled cold: it takes ~100 ms - seconds to trip.
+.include models.lib
+.param ILIM12=1.5 TON=10m RSHORT=0.02
+B12 0 p12 I = min({ILIM12}, max(0, (12*min(1,time/2m) - V(p12))/0.02))
+C2 p12 c2 220u
+Resr2 c2 0 0.08
+C3 p12 0 10u
+C8 p12 0 18u
+D2 p12 vsys SS14
+C4 vsys 0 8u
+* buck: Vout = min(3.3, Vin - 0.3) above its UVLO, input current from power balance
+B33 v33i 0 V = V(vsys) > 3.6 ? min(3.3, V(vsys)-0.3) : max(0, V(vsys)-1.5)
+R33o v33i v33 0.02
+C6 v33 0 26u
+Rload v33 0 11
+Bin vsys 0 I = V(v33)*V(v33)/11/0.88/max(V(vsys),1)
+* 12 V -> 24 V path with the boost idle
+L2 p12 lx 22u
+Rdcr lx sw 0.1
+D4 sw p24 SS34
+C9 p24 0 6u
+C10 p24 0 6u
+C34 p24 c34 47u
+Resr34 c34 0 0.4
+RF1 p24 valve_p 0.25
+* the short (5 cm of wire + screw terminal)
+Rsh valve_p shn {RSHORT}
+Lsh shn valve_n 50n
+D8 valve_n valve_p SS14
+M1 valve_n valve_g shunt shunt Si2318
+R31 shunt 0 0.1
+* ESP32 IO32 drive with brown-out: once 3.3 V < 2.43 V the latch 'bod' sets
+Gbod 0 bod cur = (V(v33) < 2.43) && (time > {TON}) ? 1 : 0
+Cbod bod 0 1u
+Rbod bod 0 1G
+Bio io 0 V = (time > {TON}) && (V(bod) < 0.5) ? min(3.3, V(v33)) : 0
+R29 io valve_g 130
+R30 valve_g 0 100k
+.tran 50n 30m 0 100n uic
+.control
+run
+let iq = i(L2)
+let id = (v(valve_n)-v(shunt))
+meas tran v12_pre  AVG v(p12) FROM=8m TO=9.9m
+meas tran v24_pre  AVG v(p24) FROM=8m TO=9.9m
+meas tran iq_pk    MAX i(Lsh) FROM=10m TO=30m
+meas tran il2_pk   MAX i(L2) FROM=10m TO=30m
+meas tran v12_min  MIN v(p12) FROM=10m TO=30m
+meas tran v33_min  MIN v(v33) FROM=10m TO=30m
+meas tran t_bod    WHEN v(v33)=2.43 FALL=1 FROM=10m
+meas tran t_qoff   WHEN i(Lsh)=0.05 FALL=LAST
+let e_r31 = i(Lsh)*i(Lsh)*0.1
+meas tran e_shunt  INTEG e_r31 FROM=10m TO=30m
+let pq = (v(valve_n)-v(shunt))*i(Lsh)
+meas tran pq_pk MAX pq FROM=10m TO=30m
+meas tran e_q3 INTEG pq FROM=10m TO=30m
+meas tran vds_pk MAX id FROM=10m TO=30m
+linearize v(p12) v(v33) v(p24) i(Lsh) i(L2)
+wrdata short.dat v(p12) v(v33) v(p24) i(Lsh) i(L2)
+quit
+.endc
+.end

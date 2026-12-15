@@ -1,0 +1,20 @@
+* RadBoard simulation models. GENERIC approximations, not vendor models:
+* values are typical datasheet figures from memory - see README.md.
+
+* Si2318CDS (Q3) 40 V N-MOSFET. Vto/Kp give ~60 mOhm at Vgs = 3.3 V.
+.model Si2318 VDMOS(Vto=1.5 Kp=9.3 Rd=0.01 Rs=0.005 Rg=2 Cgdmax=150p Cgdmin=20p
++ Cgs=250p Cjo=80p Is=1e-12 Rb=0.02 BV=40)
+* worst-case threshold (2.5 V) for the logic-level drive check
+.model Si2318_hiVt VDMOS(Vto=2.5 Kp=9.3 Rd=0.01 Rs=0.005 Rg=2 Cgdmax=150p Cgdmin=20p
++ Cgs=250p Cjo=80p Is=1e-12 Rb=0.02 BV=40)
+
+* Schottky rectifiers
+.model SS14 D(Is=10u N=1.2 Rs=0.08 Cjo=110p BV=40 Ibv=1m Tt=0)
+.model SS34 D(Is=30u N=1.2 Rs=0.04 Cjo=250p BV=40 Ibv=1m Tt=0)
+* TVS (one direction of a bidirectional part; use two back to back)
+.model TVS26 D(Is=1e-12 N=1 Rs=0.5 Cjo=1n BV=29.5 Ibv=1m)
+.model TVS58 D(Is=1e-12 N=1 Rs=1 Cjo=500p BV=66 Ibv=1m)
+.model ESD5V D(Is=1e-12 N=1 Rs=1 Cjo=35p BV=6 Ibv=1m)
+* LEDs
+.model LEDRED D(Is=1e-20 N=1.8 Rs=10 Cjo=20p)
+

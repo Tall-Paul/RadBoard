@@ -40,7 +40,9 @@ Not built or tested. The Ethernet pairs are scripted, coupled and length-matched
 diff pairs. The rest is a machine first pass: hand-review RMII lengths, switcher
 loops and the PoE corner before ordering
 ([docs/design.md §8](docs/design.md#8-pcb-layout-and-routing)).
-Read [docs/design.md §9](docs/design.md#9-before-you-order-things-to-verify)
+ngspice simulations of the analog blocks ([§9](docs/design.md#9-circuit-simulation),
+`hardware/sim/`) pass except one real issue: a short on the valve wiring browns
+out the board. Read [docs/design.md §10](docs/design.md#10-before-you-order-things-to-verify)
 for the items to check against datasheets before you order.
 
 ## Working on the design

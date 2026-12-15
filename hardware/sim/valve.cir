@@ -1,0 +1,56 @@
+* RadBoard valve driver: IO32 -> R29 -> Q3 (Si2318) low side, R31 shunt, INA180A2 x50
+* Valve ON at 1 ms, OFF at 6 ms. Load selected with LOADL / LOADR / QMOD.
+.include models.lib
+.param LOADR=80 LOADL=5u TSTOP=8m
+* +24 V rail: boost output caps (derated ceramics + C34), rail held by a 50 mOhm source
+V24 v24src 0 24
+R24 v24src p24 50m
+C9 p24 0 6u
+C10 p24 0 6u
+C34 p24 c34 47u
+Resr34 c34 0 0.4
+* F1 PTC (cold resistance)
+RF1 p24 valve_p 0.25
+* load on J2: thermal actuator (PTC, ~80 ohm cold) + cable/coil inductance
+Rload valve_p lm {LOADR}
+Lload lm valve_n {LOADL}
+Ccable valve_p valve_n 200p
+* protection and indicator
+D7a valve_p d7m TVS26
+D7b 0 d7m TVS26
+D8 valve_n valve_p SS14
+R33 valve_p led 10k
+D9 led valve_n LEDRED
+* switch: ESP32 IO32 (3.3 V, ~30 ohm drive) -> R29 100R, R30 100k pull-down
+Vio io 0 PULSE(0 3.3 1m 20n 20n 5m 100m)
+Rio io valve_en 30
+R29 valve_en valve_g 100
+R30 valve_g 0 100k
+M1 valve_n valve_g shunt shunt QMODEL
+R31 shunt 0 0.1
+* INA180A2: gain 50, output swing 0..(3.3 - 0.03) V, ~210 kHz bandwidth
+Bina ina_i 0 V = max(0, min(3.27, 50*V(shunt)))
+Rina ina_i isense_raw 1k
+Cina isense_raw 0 760p
+R32 isense_raw valve_isense 1k
+C29 valve_isense 0 100n
+.tran 20n {TSTOP} 0 20n uic
+.control
+run
+let iv = -i(v24)
+meas tran i_on    AVG i(Lload) FROM=5m TO=5.9m
+meas tran vadc_on AVG v(valve_isense) FROM=5m TO=5.9m
+let vds = v(valve_n)-v(shunt)
+let vgs = v(valve_g)-v(shunt)
+meas tran vds_on  AVG vds FROM=5m TO=5.9m
+meas tran vgs_on  AVG vgs FROM=5m TO=5.9m
+meas tran vn_peak MAX v(valve_n) FROM=5.99m TO=8m
+meas tran vn_min  MIN v(valve_n) FROM=0.99m TO=1.2m
+meas tran ipk_on  MAX i(Lload) FROM=0.99m TO=1.2m
+meas tran t_adc   WHEN v(valve_isense)=0.99*vadc_on RISE=1
+meas tran t_off   WHEN i(Lload)=0.01*i_on FALL=1 FROM=6m
+meas tran pq_on   AVG vds FROM=5m TO=5.9m
+wrdata valve.dat v(valve_n) v(valve_g) v(valve_isense) i(Lload)
+quit
+.endc
+.end

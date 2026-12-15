@@ -248,7 +248,39 @@ shunt Kelvin connection (item 6), and the PoE corner (item 1). Re-run
 from scratch, discarding hand edits. Once you start hand-editing, work in KiCad
 (**Update PCB from Schematic**, F8) and stop re-running the scripts.
 
-## 9. Before you order: things to verify
+## 9. Circuit simulation
+
+`hardware/sim/` holds ngspice models of the analog blocks. Run `python3 run.py`
+there; [results](../hardware/sim/results.md) and plots are committed. The
+models are generic and behavioural (see the sim README), so they catch sizing
+and topology mistakes, not part-specific detail. Findings:
+
+- **Valve driver:** OK. 0.30 A into an 80 Ω actuator; Q3 fully on at 3.3 V
+  gate drive, even with a worst-case 2.5 V threshold. D8 clamps the turn-off
+  spike to ~24.3 V, also with a 0.5 H solenoid coil. ISENSE reads 1.50 V
+  (inside the ADC's 2.45 V range) and settles within 0.25 ms.
+- **24 V boost:** OK. 24.0 V under load, L2 peaks ~1.1 A, and the rail
+  overshoots to ~25.6 V after the valve switches off (pessimistic model; MT3608
+  max is 28 V). With the boost disabled, +24 V sits at ~11.9 V (12 V through L2
+  and D4), so firmware must enable the boost **before** turning the valve on.
+  V24_SENSE also reads ~11.9 V, not 0, when the boost is off.
+- **3.3 V buck:** OK from both 12 V and USB-only 5 V; a 0.47 A Wi-Fi burst dips
+  it to ~3.2 V (pessimistic model).
+- **ESP32 reset:** OK. EN rises ~13 ms after the 3.3 V rail is stable.
+- **1-Wire:** OK to ~30 m of cable with the 4k7 pull-up. For longer runs,
+  fit 2k2 for R34 (50 m then passes).
+- **Fault: valve wiring short — design issue.** If the valve terminals are
+  shorted and the valve switched on, or the valve's + wire touches GND, the
+  short pulls current from 12 V straight through L2/D4 (a boost can't limit
+  that). The Ag9912's current limit drops the 12 V rail and the ESP32 browns
+  out within ~0.5 ms. With a short across the valve, Q3 limits the current
+  itself: ~85 W peak and ~14 mJ, likely beyond a SOT-23's safe operating area.
+  With a short to GND, the board stays dead until F1 trips (100s of ms to
+  seconds). **Candidate fix:** replace F1 with a current-limited high-side
+  switch / eFuse (~0.45 A limit, ≥ 30 V rating). In simulation, the board then
+  rides through both faults with 3.3 V unaffected.
+
+## 10. Before you order: things to verify
 
 These come from library symbols, footprints or memory, and have **not** been
 checked against a datasheet in this repo:
@@ -259,6 +291,9 @@ checked against a datasheet in this repo:
       whether the ADJ pin needs a resistor.
 - [ ] **ARJP11A LED pin polarity** (11–14), and that the LED anodes/cathodes are
       separate pins as the KiCad symbol shows.
+- [ ] Valve output short-circuit protection (§9): pick a current-limited
+      high-side switch / eFuse to replace F1, or accept that a wiring short
+      reboots the board until F1 trips.
 - [ ] AP63203 inductor value (4.7 µH used) against the datasheet table for 3.3 V.
 - [ ] L2 saturation current ≥ 2 A at 22 µH (SRN6045TA-220M or equivalent).
 - [ ] F1 PTC part number with V_max ≥ 30 V and I_hold 0.5 A in 1812.
@@ -266,7 +301,7 @@ checked against a datasheet in this repo:
 - [ ] ERC in KiCad 8/9. The files were generated and connectivity-checked
       with KiCad 7, whose CLI has no ERC.
 
-## 10. Bring-up order
+## 11. Bring-up order
 
 1. With no PoE: plug in USB-C. You should see 3.3 V and the green LED, and the
    CH340 should enumerate. Flash the ESPHome config.
@@ -277,7 +312,7 @@ checked against a datasheet in this repo:
    reading (~1.0 V on IO34).
 5. Fit the actuator and DS18B20, then run the thermostat.
 
-## 11. Cost estimate (5 boards, JLCPCB Economic PCBA + hand-fitted THT)
+## 12. Cost estimate (5 boards, JLCPCB Economic PCBA + hand-fitted THT)
 
 Typical-pricing estimate, not a live quote; treat as ±30 %. Prices are in USD.
 

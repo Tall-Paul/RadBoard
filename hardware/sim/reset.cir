@@ -1,0 +1,29 @@
+* ESP32 power-on reset: EN (CHIP_PU) = R21 10k / C26 1u from the 3.3 V rail.
+* The rail ramps with the buck soft start. Espressif wants CHIP_PU to rise
+* after the supply is stable (>= 3.0 V), and a slow EN rise is the usual fix
+* for brown-out boot loops. Also checks a RESET (SW1) press.
+.include models.lib
+.param TSS=2m
+V33 v33 0 PWL(0 0 0.2m 0 {0.2m+TSS} 3.3)
+R21 v33 en 10k
+C26 en 0 1u
+* ESP32 EN pin input: ~10 pF, internal weak pull-up ignored
+Cen en 0 10p
+* RESET button: pressed 60 ms for 100 ms (contact ~0.1 ohm)
+Ssw en 0 btn 0 SWB
+.model SWB SW(Vt=0.5 Vh=0.1 Ron=0.1 Roff=100Meg)
+Vbtn btn 0 PULSE(0 1 60m 1u 1u 100m 1)
+.tran 1u 250m
+.control
+run
+meas tran t_v33ok WHEN v(v33)=3.0 RISE=1
+meas tran t_en_hi WHEN v(en)=2.475 RISE=1
+meas tran t_en_lo WHEN v(en)=0.825 FALL=1
+meas tran t_rel_hi WHEN v(en)=2.475 RISE=2
+let isw = v(en)/0.1
+meas tran i_btn_pk MAX isw FROM=59m TO=61m
+linearize v(v33) v(en)
+wrdata reset.dat v(v33) v(en)
+quit
+.endc
+.end
