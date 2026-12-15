@@ -247,7 +247,12 @@ Design rules and decisions:
    and the AP63203 loop tight. Run SW nodes short, with no other traces under
    them. Check the autorouted SW_24V/SW_3V3 nodes and shorten them if needed.
 6. **Valve current.** The Power net class is 0.5 mm, which is plenty for the
-   ~0.3 A valve current. Kelvin-connect R31 to U8 (IN+ at R31's top pad, IN- at
+   ~0.3 A valve current. +24V and VALVE_P use their own **Valve24** class
+   (0.4 mm / 0.2 mm) so tracks fit U9's 0.65 mm pin pitch; U9 caps their
+   current at 0.4 A. The boost output caps (C9/C10/C34) and D4 are on +24V
+   too: keep that ripple loop short. U9's pads have a 0.15 mm local
+   clearance (their own pad gap), and `autoroute.py` hands Freerouting
+   narrowed stand-ins for them. Kelvin-connect R31 to U8 (IN+ at R31's top pad, IN- at
    R31's GND pad) and check the autorouter didn't share that path.
 7. **Thermal.** The Ag9912 module and boost dissipate ~1 W at full load.
    Leave copper around them and don't box the board in airtight.
