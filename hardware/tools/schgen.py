@@ -41,6 +41,9 @@ class Lib:
     def _lib(self, nick):
         if nick not in self.files:
             path = os.path.join(SYMBOL_DIR, nick + ".kicad_sym")
+            if nick == PROJECT:          # project library: hardware/lib/RadBoard.kicad_sym
+                path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                    "lib", nick + ".kicad_sym")
             tree = parse(open(path, encoding="utf-8").read())
             self.files[nick] = {x[1]: x for x in find_all(tree, "symbol")}
         return self.files[nick]

@@ -15,7 +15,7 @@ mm = pcbnew.ToMM
 # stand-in models for footprints whose library model is missing (render only)
 sub = {'U5': 'RF_Module.3dshapes/ESP32-WROOM-32.wrl',
        'U4': 'Package_DFN_QFN.3dshapes/Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm.wrl',
-       'F1': 'Capacitor_SMD.3dshapes/C_1812_4532Metric.wrl',
+       'U9': 'Package_SO.3dshapes/MSOP-8-1EP_3x3mm_P0.65mm_EP1.68x1.88mm.wrl',
        'J6': 'Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.wrl'}
 fps, holes, boxes = [], [], {}
 for fp in b.GetFootprints():

@@ -10,7 +10,7 @@ npm install && npm run render           # writes docs/img/render-*.png
 
 * The Ag9912LP module (U1) and the ARJP11A magjack (J1) have no KiCad 3D model,
   so they are drawn as plain placeholder blocks of roughly the right size.
-* U4, U5, F1 and J6 have no model for their exact footprint, so `prep.py`
+* U4, U5, U9 and J6 have no model for their exact footprint, so `prep.py`
   substitutes the nearest library model (same package/body, render only).
 * Copper (tracks, pours, vias) comes from the F.Cu layer SVG, under the solder-mask tint.
 * If `npm install` pulls a Playwright whose browser isn't installed, run with the

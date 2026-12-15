@@ -11,6 +11,8 @@ Qty,References,Value,Footprint,Part / MPN,Notes
 2,C21 C26,1u,C_0603_1608Metric,,
 1,C22,470p,C_0603_1608Metric,,
 3,C6 C7 C24,22u 10V,C_0805_2012Metric,,
+1,C31,4n7,C_0603_1608Metric,,Latch-off delay ~0.4 ms + 1.5 ms
+1,C32,100n 50V,C_0603_1608Metric,,U9 VS decoupling
 1,C34,47u 35V,CP_Elec_6.3x7.7,,
 1,D1,SMAJ58CA,D_SMA,Littelfuse SMAJ58CA,"Input surge clamp, as Ag99xx datasheet recommends"
 3,D2 D3 D8,SS14,D_SMA,SS14,
@@ -20,7 +22,6 @@ Qty,References,Value,Footprint,Part / MPN,Notes
 1,D7,SMAJ26CA,D_SMA,Littelfuse SMAJ26CA,
 1,D9,RED,LED_0603_1608Metric,0603 red,
 2,D10 D11,PESD5V0S1BL,D_SOD-323,Nexperia PESD5V0S1BL,
-1,F1,0.5A hold,Fuse_1812_4532Metric,"1812 PTC Ihold 0.5 A, Vmax >= 30 V",
 1,F2,0.1A hold,Fuse_0805_2012Metric,Bourns MF-PSMF010X-2,
 2,FB1 FB2,220R@100M,L_0603_1608Metric,Murata BLM18PG221SN1D,
 1,J1,ARJP11A-MASA-B-A-EMU2,RJ45_Abracon_ARJP11A-MA_Horizontal,Abracon ARJP11A-MASA-B-A-EMU2,10/100 PoE magjack with internal bridges. CHECK LED pin polarity against datasheet
@@ -41,7 +42,7 @@ Qty,References,Value,Footprint,Part / MPN,Notes
 4,R10 R11 R12 R13,49R9 1%,R_0603_1608Metric,,
 1,R14,12k1 1%,R_0603_1608Metric,,
 1,R15,33R,R_0603_1608Metric,,"Series termination at ESP32 GPIO17, place near U5"
-8,R16 R18 R21 R22 R24 R27 R28 R33,10k,R_0603_1608Metric,,PHY address 0; Valve-energised indicator across the load
+9,R16 R18 R21 R22 R24 R27 R28 R33 R36,10k,R_0603_1608Metric,,PHY address 0; TI-recommended series resistor on IN; Valve-energised indicator across the load
 1,R17,1k5,R_0603_1608Metric,,MDIO pull-up
 2,R19 R20,330,R_0603_1608Metric,,LED1: active-high (REGOFF strap = 0); LED2: active-low (nINTSEL strap = 1)
 3,R8 R23 R32,1k,R_0603_1608Metric,,
@@ -50,6 +51,7 @@ Qty,References,Value,Footprint,Part / MPN,Notes
 1,R31,0R1 1%,R_1206_3216Metric,Yageo PT1206FR-070R1L,Kelvin-connect to U8
 1,R34,4k7,R_0603_1608Metric,,1-Wire pull-up
 1,R35,22R,R_0603_1608Metric,,Series damping to IO33
+1,R37,1k2 1%,R_0603_1608Metric,,I_lim = 0.8 V x 600 / 1.2k = 0.40 A
 1,SW1,RESET,SW_SPST_TL3342,E-Switch TL3342F160QG,
 1,SW2,BOOT,SW_SPST_TL3342,E-Switch TL3342F160QG,
 1,SW3,USER,SW_SPST_TL3342,E-Switch TL3342F160QG,Manual valve override / factory reset
@@ -61,3 +63,4 @@ Qty,References,Value,Footprint,Part / MPN,Notes
 1,U6,USBLC6-2SC6,SOT-23-6,ST USBLC6-2SC6,
 1,U7,CH340C,SOIC-16_3.9x9.9mm_P1.27mm,WCH CH340C,Internal oscillator; V3 tied to VCC for 3.3 V operation
 1,U8,INA180A2,SOT-23-5,TI INA180A2IDBVR,
+1,U9,TPS1H000AQDGNRQ1,HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm,TI TPS1H000AQDGNRQ1,"40 V smart high-side switch, current limit 0.4 A, latch-off; IN follows VALVE_EN"

@@ -1468,19 +1468,89 @@
   }
  },
  {
-  "ref": "F1",
-  "value": "0.5A hold",
-  "footprint": "Fuse:Fuse_1812_4532Metric",
-  "mpn": "1812 PTC Ihold 0.5 A, Vmax >= 30 V",
-  "desc": "",
+  "ref": "U9",
+  "value": "TPS1H000AQDGNRQ1",
+  "footprint": "Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm",
+  "mpn": "TI TPS1H000AQDGNRQ1",
+  "desc": "40 V smart high-side switch, current limit 0.4 A, latch-off; IN follows VALVE_EN",
   "sheet": "Valve",
   "sheetfile": "valve.kicad_sch",
-  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/399cf893-451f-577b-9841-bd1f0033b2f8",
-  "lib_id": "Device:Polyfuse_Small",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/cc46e646-4675-505e-8978-8ccd138c14f8",
+  "lib_id": "RadBoard:TPS1H000-Q1",
+  "dnp": false,
+  "pads": {
+   "8": "+24V",
+   "7": "VALVE_P",
+   "1": "HS_IN",
+   "2": "GND",
+   "5": "HS_DELAY",
+   "4": "HS_CL",
+   "6": "GND",
+   "9": "GND"
+  }
+ },
+ {
+  "ref": "R36",
+  "value": "10k",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "TI-recommended series resistor on IN",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/97297742-0cea-50d8-b905-229cd3e7b9cf",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "VALVE_EN",
+   "2": "HS_IN"
+  }
+ },
+ {
+  "ref": "R37",
+  "value": "1k2 1%",
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "mpn": "",
+  "desc": "I_lim = 0.8 V x 600 / 1.2k = 0.40 A",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/fdc5a9c6-249d-5443-ae62-4df85cba9d81",
+  "lib_id": "Device:R",
+  "dnp": false,
+  "pads": {
+   "1": "HS_CL",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C31",
+  "value": "4n7",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "Latch-off delay ~0.4 ms + 1.5 ms",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/d818e814-0878-5962-8715-7b7c1f7094ac",
+  "lib_id": "Device:C",
+  "dnp": false,
+  "pads": {
+   "1": "HS_DELAY",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C32",
+  "value": "100n 50V",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "mpn": "",
+  "desc": "U9 VS decoupling",
+  "sheet": "Valve",
+  "sheetfile": "valve.kicad_sch",
+  "path": "/46ec635c-6399-5a58-8849-3c15a3a23f23/5a03437f-d68c-5b63-9573-d6821387c47a",
+  "lib_id": "Device:C",
   "dnp": false,
   "pads": {
    "1": "+24V",
-   "2": "VALVE_P"
+   "2": "GND"
   }
  },
  {

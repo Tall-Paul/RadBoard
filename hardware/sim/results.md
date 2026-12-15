@@ -5,14 +5,14 @@ they can and can't tell you.
 
 | | scenario | measurement | value | limit | check |
 |---|---|---|---|---|---|
-| PASS | valve_thermal | i_on | 0.298 | 0.27-0.31 | valve current (24 V / 80 ohm) |
-| PASS | valve_thermal | vadc_on | 1.502 | < 2.45 | ISENSE inside the ESP32 ADC's 11 dB range |
+| PASS | valve_thermal | i_on | 0.295 | 0.27-0.31 | valve current (24 V / 80 ohm) |
+| PASS | valve_thermal | vadc_on | 1.488 | < 2.45 | ISENSE inside the ESP32 ADC's 11 dB range |
 | PASS | valve_thermal | vds_on | 0.023 | < 0.05 | Q3 Vds when on (fully enhanced at 3.3 V gate) |
 | PASS | valve_thermal | t_adc | 0.00122 | < 0.002 | ISENSE settled (99 %) within 1 ms of switch-on |
-| PASS | valve_thermal | vn_peak | 24.325 | < 36 | drain spike at turn-off < 90 % of Q3's 40 V |
-| PASS | valve_hivt | vds_on | 0.048 | < 0.1 | Q3 Vds with a worst-case 2.5 V threshold |
-| PASS | valve_solenoid | vn_peak | 24.302 | < 36 | drain spike, inductive load, clamped by D8 |
-| PASS | valve_solenoid | t_off | 0.00943 | < 0.2 | freewheel current decays (valve actually releases) |
+| PASS | valve_thermal | vn_peak | 0.113 | < 36 | drain spike at turn-off < 90 % of Q3's 40 V |
+| PASS | valve_hivt | vds_on | 0.047 | < 0.1 | Q3 Vds with a worst-case 2.5 V threshold |
+| PASS | valve_solenoid | vn_peak | 9.031 | < 36 | drain spike, inductive load, clamped by D8 |
+| PASS | valve_solenoid | t_off | 0.00942 | < 0.2 | freewheel current decays (valve actually releases) |
 | PASS | boost | v24_ld | 24.003 | 23.5-24.5 | 24 V regulation with the valve on |
 | PASS | boost | v24_os | 25.626 | < 28 | overshoot after valve off < MT3608 28 V max |
 | PASS | boost | il_pk_ld | 1.078 | < 2 | inductor peak current < L2 saturation (~2 A, check) |
@@ -30,18 +30,23 @@ they can and can't tell you.
 | PASS | onewire_30m | t_rise_us | 12.898 | < 13 | same, 30 m cable (sample point ~13-15 us) |
 | **FAIL** | onewire_50m | t_rise_us | 19.35 | < 13 | same, 50 m cable |
 | PASS | onewire_50m_2k2 | t_rise_us | 10.57 | < 13 | 50 m cable with a 2k2 pull-up instead of 4k7 |
-| **FAIL** | short_valve | v33_min | 1.978 | > 2.43 | 3.3 V stays above ESP32 brown-out |
-| **FAIL** | short_valve | e_q3 | 0.014 | < 0.005 | Q3 energy in the fault < ~5 mJ (SOT-23 SOA, check) |
-| **FAIL** | short_to_gnd | v33_min | 0 | > 2.43 | 3.3 V stays above brown-out (PTC must trip) |
-| PASS | short_valve_efuse | v33_min | 3.294 | > 2.43 | fix candidate: 3.3 V rides through a valve short |
-| PASS | short_valve_efuse | e_q3 | 0.000313 | < 0.005 | fix candidate: Q3 energy in the fault |
-| PASS | short_to_gnd_efuse | v33_min | 3.294 | > 2.43 | fix candidate: 3.3 V rides through a short to GND |
+| PASS | short_valve | ilim_avg | 0.4 | 0.36-0.44 | U9 holds the fault current at its 0.4 A limit |
+| PASS | short_valve | t_qoff | 0.012 | < 0.013 | U9 latches off (< 2.5 ms after switch-on at 10 ms) |
+| PASS | short_valve | v33_min | 3.294 | > 2.43 | 3.3 V stays above ESP32 brown-out |
+| PASS | short_valve | e_q3 | 2.34e-05 | < 0.005 | Q3 energy in the fault < ~5 mJ (SOT-23 SOA, check) |
+| PASS | short_valve_boost | v33_min | 3.294 | > 2.43 | same, boost running (24 V into the short) |
+| PASS | short_valve_boost | t_qoff | 0.012 | < 0.013 | U9 latches off, boost running |
+| PASS | short_valve_boost | e_u9 | 0.018 | < 0.03 | U9 energy per fault (thermal shutdown covers more) |
+| PASS | short_valve_boost | e_q3 | 2.34e-05 | < 0.005 | Q3 energy, boost running |
+| PASS | short_to_gnd | v33_min | 3.294 | > 2.43 | 3.3 V rides through a short to GND |
+| PASS | short_to_gnd | t_qoff | 0.012 | < 0.013 | U9 latches off, short to GND |
+| PASS | short_to_gnd_boost | v33_min | 3.294 | > 2.43 | same, boost running |
 
 ## All measurements
 
-- **valve_thermal**: i_on = 0.298, vadc_on = 1.502, vds_on = 0.023, vgs_on = 3.266, vn_peak = 24.325, vn_min = 0.048, ipk_on = 0.298, t_adc = 0.00122, t_off = 0.006, pq_on = 0.023
-- **valve_hivt**: i_on = 0.298, vadc_on = 1.501, vds_on = 0.048, vgs_on = 3.266, vn_peak = 24.332, vn_min = 0.078, ipk_on = 0.298, t_adc = 0.00122, t_off = 0.006, pq_on = 0.048
-- **valve_solenoid**: i_on = 0.076, vadc_on = 0.389, vds_on = 0.00591, vgs_on = 3.288, vn_peak = 24.302, vn_min = -0.00648, ipk_on = 0.00906, t_off = 0.00943, pq_on = 0.00591
+- **valve_thermal**: i_on = 0.295, vadc_on = 1.488, vds_on = 0.023, vgs_on = 3.266, vn_peak = 0.113, vn_min = 0, ipk_on = 0.296, t_adc = 0.00122, t_off = 0.006, pq_on = 0.023
+- **valve_hivt**: i_on = 0.295, vadc_on = 1.487, vds_on = 0.047, vgs_on = 3.266, vn_peak = 3.463, vn_min = 0, ipk_on = 0.295, t_adc = 0.00122, t_off = 0.006, pq_on = 0.047
+- **valve_solenoid**: i_on = 0.076, vadc_on = 0.388, vds_on = 0.0059, vgs_on = 3.288, vn_peak = 9.031, vn_min = -0.000494, ipk_on = 0.00906, t_off = 0.00942, pq_on = 0.0059
 - **boost**: v24_off = 11.89, v24_pk_pu = 11.894, il_pk_pu = 0.317, v12_min = 11.978, il_pk_ss = 0.984, v24_pk_ss = 24.669, v24_nl = 24.374, v24_ld = 24.003, v24_rip_max = 24.057, v24_rip_min = 23.963, v24_sag = 22.756, il_pk_ld = 1.078, il_avg_ld = 0.623, v24_os = 25.626, iin12_pk = 1.078
 - **boost_hotplug**: v24_off = 11.89, v24_pk_pu = 11.894, il_pk_pu = 0.317, v12_min = 11.978, il_pk_ss = 0.941, v24_pk_ss = 24.613, v24_nl = 24.326, v24_ld = 23.994, v24_rip_max = 24.023, v24_rip_min = 23.945, v24_sag = 22.804, il_pk_ld = 1.084, il_avg_ld = 0.623, v24_os = 25.63, iin12_pk = 1.084
 - **buck_12v**: vsys_avg = 11.757, v33_ss = 3.3, v33_pk_su = 3.335, v33_rmax = 3.325, v33_rmin = 3.277, v33_dip = 3.209, v33_os = 3.371, il_pk = 1.229, t_up = 0.00205
@@ -52,7 +57,8 @@ they can and can't tell you.
 - **onewire_30m**: t_fall = 5.01e-06, t_vih = 1.79e-05, t_far = 1.8e-05, t_rise_us = 12.898, v_undershoot = -0.048, v_overshoot = 3.3
 - **onewire_50m**: t_fall = 5.01e-06, t_vih = 2.44e-05, t_far = 2.45e-05, t_rise_us = 19.35, v_undershoot = -0.0055, v_overshoot = 3.3
 - **onewire_50m_2k2**: t_fall = 5.01e-06, t_vih = 1.56e-05, t_far = 1.55e-05, t_rise_us = 10.57, v_undershoot = -0.042, v_overshoot = 3.3
-- **short_valve**: v12_pre = 11.998, v24_pre = 11.925, iq_pk = 8.817, il2_pk = 7.104, v12_min = 3.779, v33_min = 1.978, t_bod = 0.011, t_qoff = 0.011, e_shunt = 0.00197, pq_pk = 84.379, e_q3 = 0.014, vds_pk = 11.955
-- **short_to_gnd**: v12_pre = 0.951, v24_pre = 0.405, iq_pk = 1.5, il2_pk = 1.5, v12_min = 0.951, v33_min = 0, e_shunt = 0.0045, pq_pk = 0.045, e_q3 = 0.0009, vds_pk = 0.03
-- **short_valve_efuse**: v12_pre = 11.998, v24_pre = 11.925, iq_pk = 0.466, il2_pk = 0.542, v12_min = 11.987, v33_min = 3.294, e_shunt = 0.000405, pq_pk = 4.531, e_q3 = 0.000313, vds_pk = 10.089
-- **short_to_gnd_efuse**: v12_pre = 11.989, v24_pre = 11.628, iq_pk = 0.45, il2_pk = 0.45, v12_min = 11.989, v33_min = 3.294, e_shunt = 0.000405, pq_pk = 0.00116, e_q3 = 1.77e-09, vds_pk = 0.00258
+- **short_valve**: v12_pre = 11.998, v24_pre = 11.925, iq_pk = 0.479, il2_pk = 0.477, v12_min = 11.989, v33_min = 3.294, t_qoff = 0.012, ilim_avg = 0.4, e_shunt = 3.04e-05, pq_pk = 0.356, e_q3 = 2.34e-05, vds_pk = 0.892, pu9_pk = 5.813, e_u9 = 0.00879
+- **short_valve_boost**: v12_pre = 11.998, v24_pre = 24, iq_pk = 0.442, il2_pk = 0.000331, v12_min = 11.98, v33_min = 3.294, t_qoff = 0.012, ilim_avg = 0.4, e_shunt = 3.04e-05, pq_pk = 2.187, e_q3 = 2.34e-05, vds_pk = 5.468, pu9_pk = 9.702, e_u9 = 0.018
+- **short_to_gnd**: v12_pre = 11.998, v24_pre = 11.925, iq_pk = 0.472, il2_pk = 0.477, v12_min = 11.989, v33_min = 3.294, t_qoff = 0.012, ilim_avg = 0.4, e_shunt = 3.04e-05, pq_pk = 0.00122, e_q3 = -2.73e-10, vds_pk = 0.00306, pu9_pk = 5.765, e_u9 = 0.00884
+- **short_to_gnd_boost**: v12_pre = 11.998, v24_pre = 24, iq_pk = 0.587, il2_pk = 0.000337, v12_min = 11.98, v33_min = 3.294, t_qoff = 0.012, ilim_avg = 0.4, e_shunt = 3.04e-05, pq_pk = 0.327, e_q3 = 2.6e-09, vds_pk = 0.818, pu9_pk = 14.304, e_u9 = 0.018
+- **short_valve_ptc**: v12_pre = 11.998, v24_pre = 11.925, iq_pk = 8.817, il2_pk = 7.104, v12_min = 3.779, v33_min = 1.978, t_bod = 0.011, t_qoff = 0.011, ilim_avg = 1.537, e_shunt = 0.00197, pq_pk = 84.379, e_q3 = 0.014, vds_pk = 11.955, pu9_pk = 19.355, e_u9 = 0.00492

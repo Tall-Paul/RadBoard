@@ -20,8 +20,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 PLOTS = os.path.join(HERE, "plots")
 
-EFUSE_OLD = "RF1 p24 valve_p 0.25"
-EFUSE_NEW = "BF1 p24 valve_p I = min(0.45, max(0, V(p24)-V(valve_p))/0.25)"
+U9_OLD = "XU9 p24 valve_p io TPS1H000"
+PTC_NEW = "RF1 p24 valve_p 0.25"
+GND_OLD = "Lsh shn valve_n 50n"
+GND_NEW = "Lsh shn 0 50n"
 
 # (name, netlist, {param: value}, [(old, new) text replacements], plot spec)
 SCENARIOS = [
@@ -44,18 +46,19 @@ SCENARIOS = [
     ("onewire_30m", "onewire.cir", {"LEN": "30"}, [], None),
     ("onewire_50m", "onewire.cir", {"LEN": "50"}, [], None),
     ("onewire_50m_2k2", "onewire.cir", {"LEN": "50"}, [("R34 v33 ow_dq 4.7k", "R34 v33 ow_dq 2.2k")], None),
+    # valve-output faults; U9 (TPS1H000, 0.4 A limit, latch-off) is in the path
     ("short_valve", "short.cir", {}, [],
-     ("Fault: valve terminals shorted, valve switched on at 10 ms",
+     ("Fault: valve terminals shorted, valve switched on at 10 ms (boost off)",
       ["v(p12)", "v(v33)", "v(p24)", "i(lsh)"])),
-    ("short_to_gnd", "short.cir", {}, [("Lsh shn valve_n 50n", "Lsh shn 0 50n")],
-     ("Fault: valve + wire shorted to GND at 10 ms (no switch in the path)",
+    ("short_valve_boost", "short.cir", {"BOOST": "1"}, [],
+     ("Fault: valve terminals shorted, valve switched on at 10 ms (boost on, 24 V)",
       ["v(p12)", "v(v33)", "v(p24)", "i(lsh)"])),
-    # candidate fix: F1 replaced by a current-limited high-side switch / eFuse (0.45 A)
-    ("short_valve_efuse", "short.cir", {}, [(EFUSE_OLD, EFUSE_NEW)],
-     ("Fix candidate: 0.45 A current-limited high-side switch instead of F1; valve shorted",
+    ("short_to_gnd", "short.cir", {}, [(GND_OLD, GND_NEW)],
+     ("Fault: valve + wire shorted to GND at 10 ms (boost off)",
       ["v(p12)", "v(v33)", "v(p24)", "i(lsh)"])),
-    ("short_to_gnd_efuse", "short.cir", {}, [(EFUSE_OLD, EFUSE_NEW), ("Lsh shn valve_n 50n", "Lsh shn 0 50n")],
-     None),
+    ("short_to_gnd_boost", "short.cir", {"BOOST": "1"}, [(GND_OLD, GND_NEW)], None),
+    # the previous design (F1 PTC, cold 0.25 ohm) for comparison: fails
+    ("short_valve_ptc", "short.cir", {}, [(U9_OLD, PTC_NEW)], None),
 ]
 
 # (scenario, measurement, test, limit, description); test: "<", ">", "between"
@@ -85,12 +88,17 @@ CHECKS = [
     ("onewire_30m", "t_rise_us", "<", 13, "same, 30 m cable (sample point ~13-15 us)"),
     ("onewire_50m", "t_rise_us", "<", 13, "same, 50 m cable"),
     ("onewire_50m_2k2", "t_rise_us", "<", 13, "50 m cable with a 2k2 pull-up instead of 4k7"),
+    ("short_valve", "ilim_avg", "between", (0.36, 0.44), "U9 holds the fault current at its 0.4 A limit"),
+    ("short_valve", "t_qoff", "<", 12.5e-3, "U9 latches off (< 2.5 ms after switch-on at 10 ms)"),
     ("short_valve", "v33_min", ">", 2.43, "3.3 V stays above ESP32 brown-out"),
     ("short_valve", "e_q3", "<", 5e-3, "Q3 energy in the fault < ~5 mJ (SOT-23 SOA, check)"),
-    ("short_to_gnd", "v33_min", ">", 2.43, "3.3 V stays above brown-out (PTC must trip)"),
-    ("short_valve_efuse", "v33_min", ">", 2.43, "fix candidate: 3.3 V rides through a valve short"),
-    ("short_valve_efuse", "e_q3", "<", 5e-3, "fix candidate: Q3 energy in the fault"),
-    ("short_to_gnd_efuse", "v33_min", ">", 2.43, "fix candidate: 3.3 V rides through a short to GND"),
+    ("short_valve_boost", "v33_min", ">", 2.43, "same, boost running (24 V into the short)"),
+    ("short_valve_boost", "t_qoff", "<", 12.5e-3, "U9 latches off, boost running"),
+    ("short_valve_boost", "e_u9", "<", 30e-3, "U9 energy per fault (thermal shutdown covers more)"),
+    ("short_valve_boost", "e_q3", "<", 5e-3, "Q3 energy, boost running"),
+    ("short_to_gnd", "v33_min", ">", 2.43, "3.3 V rides through a short to GND"),
+    ("short_to_gnd", "t_qoff", "<", 12.5e-3, "U9 latches off, short to GND"),
+    ("short_to_gnd_boost", "v33_min", ">", 2.43, "same, boost running"),
 ]
 
 

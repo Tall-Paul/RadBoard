@@ -1,4 +1,4 @@
-* RadBoard valve driver: IO32 -> R29 -> Q3 (Si2318) low side, R31 shunt, INA180A2 x50
+* RadBoard valve driver: IO32 -> U9 (high side) + R29 -> Q3 (Si2318) low side, R31 shunt, INA180A2 x50
 * Valve ON at 1 ms, OFF at 6 ms. Load selected with LOADL / LOADR / QMOD.
 .include models.lib
 .param LOADR=80 LOADL=5u TSTOP=8m
@@ -9,8 +9,8 @@ C9 p24 0 6u
 C10 p24 0 6u
 C34 p24 c34 47u
 Resr34 c34 0 0.4
-* F1 PTC (cold resistance)
-RF1 p24 valve_p 0.25
+* U9 TPS1H000 high-side switch, IN = VALVE_EN through R36 10k
+XU9 p24 valve_p valve_en TPS1H000
 * load on J2: thermal actuator (PTC, ~80 ohm cold) + cable/coil inductance
 Rload valve_p lm {LOADR}
 Lload lm valve_n {LOADL}

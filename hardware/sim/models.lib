@@ -18,3 +18,20 @@
 * LEDs
 .model LEDRED D(Is=1e-20 N=1.8 Rs=10 Cjo=20p)
 
+
+* TPS1H000-Q1 (U9) protected high-side switch, behavioural:
+* Ron 1 ohm, current limit ILIM, latch-off after TDL in current limit
+* (tdl1 0.4 ms + tdl2 = C31 x 1.45 V / 4.5 uA), latch cleared by IN low.
+.subckt TPS1H000 vs out in PARAMS: ilim=0.4 tdl=1.9m
+Bon on 0 V = V(in) > 2 ? 1 : 0
+Bsw vs out I = V(on)*(V(hl) < 0.5 ? 1 : 0)*min({ilim}, max(0, V(vs)-V(out))/1.0)
+* time spent in current limit (1 V per ms), latch when it reaches tdl
+Gt 0 tcl cur = ((V(vs)-V(out)) > {ilim}*1.0) && (V(on) > 0.5) && (V(hl) < 0.5) ? 1m : 0
+Ct tcl 0 1u
+Ghl 0 hl cur = V(tcl) > {tdl*1000} ? 1m : 0
+Chl hl 0 1n
+Boff off 0 V = 1 - V(on)
+St tcl 0 off 0 SWRST
+Sh hl 0 off 0 SWRST
+.model SWRST SW(Vt=0.5 Vh=0.1 Ron=1 Roff=1G)
+.ends

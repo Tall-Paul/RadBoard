@@ -190,8 +190,13 @@ pack(["C2", "C34", "L2", "D4", "D2", "D3", "C3", "C8", "U3", "R1", "R2", "R3", "
       "R4", "R5", "C11", "R6", "R7", "C12"],
      (9.5, 42, 48, H - 1))
 pack(["C24", "C25", "R21", "C26", "R22", "R24", "R23", "D6"], (64.5, 26.5, 82, 41))
-pack(["F1", "D7", "D8", "Q3", "R29", "R30", "R31", "U8", "C28", "R32", "C29", "R33", "D9"],
+# U9's small parts go in the strip right of the module's own antenna keep-out
+# (it covers x < 78.05, y < 6.24), the rest of the valve block below it.
+pack(["R36", "R37", "C31", "C32"], (78.6, 1.2, W - 13, 7.3), gap=0.6)
+pack(["U9", "D7", "D8", "Q3", "R29", "R30", "R31", "U8", "C28", "R32", "C29", "R33", "D9"],
      (68, 7.5, W - 13, 26))
+# U9 (HVSSOP-8, 0.65 mm pitch) has 0.15 mm between its own pads: allow that locally
+footprints["U9"].SetLocalClearance(pcbnew.FromMM(0.15))
 pack(["F2", "R34", "R35", "C30", "D10", "D11"], (68, 45, W - 1, 54))
 pack(["U7", "U6", "R25", "R26", "C27", "Q1", "Q2", "R27", "R28"], (49, 42, 67, H - 11))
 pack(["SW1", "SW2", "SW3", "J5"], (68, 54, W - 9, H - 1), gap=1.5, rot=90)

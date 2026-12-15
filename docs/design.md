@@ -27,7 +27,7 @@ flowchart LR
   USB["USB-C + CH340C"] -- "5 V" --> OR
   USB -- "UART + auto-reset" --> ESP
   OR --> BUCK["AP63203 buck<br/>3.3 V 2 A"] --> ESP
-  BOOST -- "24 V" --> FUSE["PTC 0.5 A"] --> VALVE["Valve terminal J2"]
+  BOOST -- "24 V" --> FUSE["TPS1H000 high-side<br/>0.4 A limit, latch-off"] --> VALVE["Valve terminal J2"]
   VALVE --> FET["Si2318 low-side<br/>gate=IO32"] --> SHUNT["0.1 Ω + INA180A2<br/>→ IO34"]
   TEMP["DS18B20 terminal J3"] -- "1-Wire" --> ESP
 ```
@@ -125,17 +125,31 @@ All analog inputs are on ADC1, so they keep working while Wi-Fi is on.
 * **Q3 Si2318CDS** (40 V, 42 mΩ at 4.5 V, specified at 2.5 V Vgs) as a
   low-side switch. R29 100 Ω gate resistor, R30 100k pull-down.
 * **D8 SS14** freewheels the cable and any inductive load. **D7 SMAJ26CA**
-  clamps transients. **F1** is a 1812 PTC, I_hold 0.5 A, V_max ≥ 30 V.
+  clamps transients.
+* **U9 TPS1H000-Q1** (TI, 40 V, 1 Ω smart high-side switch) feeds J2 pin 1
+  from +24 V and replaces the PTC of earlier revisions. Its IN follows IO32
+  through R36 10k, so both switches turn on and off together. R37 1k2 on CL
+  sets the current limit to 0.8 V × 600 / 1.2 kΩ = **0.40 A** (0.36–0.44 A).
+  C31 4n7 on DELAY selects **latch-off**: after ~0.4 ms + ~1.5 ms in current
+  limit, U9 turns off and stays off until IN is toggled low. DIAG_EN is tied
+  low (no diagnostics current; the INA180 does that job), so FAULT is unused.
+  C32 100n decouples VS. Thermal shutdown (175 °C) is a second line of defence.
 * **R31 0.1 Ω + U8 INA180A2 (×50)** gives 5 V/A into IO34 through an RC filter
   (1k/100n). A 300 mA inrush reads 1.5 V, and the ~70 mA running current reads
   0.35 V. Firmware can detect:
   * **open circuit** (valve unplugged or failed): < 10 mA after 5 s on
-  * **short / stuck**: > 450 mA (the PTC will also trip)
+  * **short**: ~0.4 A for ~2 ms, then 0 as U9 latches off. If the current
+    falls to 0 right after switch-on, turn IO32 off, wait, retry once or
+    twice (each retry re-arms U9), then flag a wiring fault.
   * the PTC heating curve, as a sanity check that the actuator is warming
 * **D9 + R33** is an "energised" LED across the load. It draws 2 mA, which is
   below the open-circuit threshold.
-* Thermal actuators don't need PWM. IO32 can still PWM (≤ 1 kHz) to cut
-  holding power, or to soft-start and limit inrush.
+* Thermal actuators don't need PWM. IO32 can still PWM (≤ 100 Hz: U9's
+  turn-on/off delays are 20–90 µs, plus slew) to cut holding power.
+* The valve's normal inrush (≤ 0.3 A) is below U9's minimum limit of 0.36 A.
+  A valve with a bigger inrush would trip the latch: raise R37's limit only
+  as far as the PoE budget allows (24 V × I_lim comes out of the boost
+  during a fault).
 
 > J2 polarity: pin 1 = +24 V, pin 2 = switched return. Thermal actuators aren't
 > polarised, but other 24 V DC loads may be.
@@ -269,16 +283,18 @@ and topology mistakes, not part-specific detail. Findings:
 - **ESP32 reset:** OK. EN rises ~13 ms after the 3.3 V rail is stable.
 - **1-Wire:** OK to ~30 m of cable with the 4k7 pull-up. For longer runs,
   fit 2k2 for R34 (50 m then passes).
-- **Fault: valve wiring short — design issue.** If the valve terminals are
-  shorted and the valve switched on, or the valve's + wire touches GND, the
-  short pulls current from 12 V straight through L2/D4 (a boost can't limit
-  that). The Ag9912's current limit drops the 12 V rail and the ESP32 browns
-  out within ~0.5 ms. With a short across the valve, Q3 limits the current
-  itself: ~85 W peak and ~14 mJ, likely beyond a SOT-23's safe operating area.
-  With a short to GND, the board stays dead until F1 trips (100s of ms to
-  seconds). **Candidate fix:** replace F1 with a current-limited high-side
-  switch / eFuse (~0.45 A limit, ≥ 30 V rating). In simulation, the board then
-  rides through both faults with 3.3 V unaffected.
+- **Fault: valve wiring short — fixed by U9.** The first revision had only a
+  PTC (F1) in the valve feed. A short across the valve, or the valve's + wire
+  touching GND, then pulled current from 12 V straight through L2/D4 (a boost
+  can't limit that): the Ag9912 hit its current limit, the ESP32 browned out
+  within ~0.5 ms, and Q3 took ~85 W peak / ~14 mJ (`short_valve_ptc` keeps
+  this case for comparison). With U9 (TPS1H000-Q1, §6) in the feed, the fault
+  current is held at 0.40 A and U9 latches off after ~1.9 ms, with the boost
+  off (12 V through L2/D4) or running (24 V). 3.3 V is undisturbed in all four
+  cases; Q3 sees ~23 µJ; U9 absorbs ~18 mJ per fault with the boost running
+  (~9.7 W for ~1.9 ms), well inside what its thermal shutdown is built for.
+  The model is behavioural (limit + latch timer); the real part's sub-µs
+  fast-trip and limit loop aren't modelled.
 
 ## 10. Before you order: things to verify
 
@@ -291,12 +307,11 @@ checked against a datasheet in this repo:
       whether the ADJ pin needs a resistor.
 - [ ] **ARJP11A LED pin polarity** (11–14), and that the LED anodes/cathodes are
       separate pins as the KiCad symbol shows.
-- [ ] Valve output short-circuit protection (§9): pick a current-limited
-      high-side switch / eFuse to replace F1, or accept that a wiring short
-      reboots the board until F1 trips.
+- [ ] **U9 TPS1H000AQDGNRQ1** stock at JLCPCB/LCSC (not checked), and the
+      KiCad HVSSOP-8 footprint (EP 1.57 × 1.89 mm) against TI's DGN land
+      pattern. The pinout and component values come from the TI datasheet.
 - [ ] AP63203 inductor value (4.7 µH used) against the datasheet table for 3.3 V.
 - [ ] L2 saturation current ≥ 2 A at 22 µH (SRN6045TA-220M or equivalent).
-- [ ] F1 PTC part number with V_max ≥ 30 V and I_hold 0.5 A in 1812.
 - [x] Terminal-block wire-entry direction: checked in the 3D render, J2/J3 now face the right-hand edge.
 - [ ] ERC in KiCad 8/9. The files were generated and connectivity-checked
       with KiCad 7, whose CLI has no ERC.

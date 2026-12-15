@@ -1186,8 +1186,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid 2201f7e5-f6f7-57bb-b692-50eff6d54f46)
-    (property "Reference" "#PWR103"
+    (uuid c04d92ba-7e9d-529f-9d5a-04c139a72653)
+    (property "Reference" "#PWR110"
       (at 43.18 91.44 0)
       (effects
         (font
@@ -1223,12 +1223,12 @@
       )
     )
     (pin "1"
-      (uuid 2765d992-b008-5c46-bc37-6a25abd58c22)
+      (uuid 805d5779-33e2-561e-aa77-ff0243e46556)
     )
     (instances
       (project "RadBoard"
         (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/58293173-627a-5888-a4eb-43fdbbc6f9a4"
-          (reference "#PWR103")
+          (reference "#PWR110")
           (unit 1)
         )
       )
@@ -1320,8 +1320,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid fb6325cb-c82c-52ae-8d38-90e23d3658d8)
-    (property "Reference" "#PWR104"
+    (uuid 8d382610-7038-51ac-a353-01f72e4be2f8)
+    (property "Reference" "#PWR111"
       (at 88.9 60.96 0)
       (effects
         (font
@@ -1357,12 +1357,12 @@
       )
     )
     (pin "1"
-      (uuid a099a52e-bade-5620-bac9-249f79389af2)
+      (uuid 1742e10f-d8f0-57b2-8320-a6a520804951)
     )
     (instances
       (project "RadBoard"
         (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/58293173-627a-5888-a4eb-43fdbbc6f9a4"
-          (reference "#PWR104")
+          (reference "#PWR111")
           (unit 1)
         )
       )
@@ -1476,8 +1476,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid 9b0461dd-4b4d-58f8-b65a-0f2c9f6eb769)
-    (property "Reference" "#PWR105"
+    (uuid 4efa9a6c-19e4-54d3-a12b-de99ff8776a7)
+    (property "Reference" "#PWR112"
       (at 109.22 69.85 0)
       (effects
         (font
@@ -1513,12 +1513,12 @@
       )
     )
     (pin "1"
-      (uuid 37a23aa8-5913-53ff-a8b1-36098508a560)
+      (uuid 7ac41a9b-82a1-5da1-b031-5e5aa925e689)
     )
     (instances
       (project "RadBoard"
         (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/58293173-627a-5888-a4eb-43fdbbc6f9a4"
-          (reference "#PWR105")
+          (reference "#PWR112")
           (unit 1)
         )
       )
@@ -1768,8 +1768,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid c30d92a4-5d45-5766-8801-2ed4333b209c)
-    (property "Reference" "#PWR106"
+    (uuid 6c125766-5500-5e16-aaf8-5e2ea3c8c3d3)
+    (property "Reference" "#PWR113"
       (at 144.78 82.55 0)
       (effects
         (font
@@ -1805,12 +1805,12 @@
       )
     )
     (pin "1"
-      (uuid 7eebdab0-aa19-5456-af12-21abaecf5560)
+      (uuid e1867466-155a-5357-b900-82441aab02a5)
     )
     (instances
       (project "RadBoard"
         (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/58293173-627a-5888-a4eb-43fdbbc6f9a4"
-          (reference "#PWR106")
+          (reference "#PWR113")
           (unit 1)
         )
       )
@@ -1924,8 +1924,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid 1420cf69-0d6b-5ba0-8fa7-9569ea5953da)
-    (property "Reference" "#PWR107"
+    (uuid 62a3dc75-8a18-5592-a7c6-95c53af5396f)
+    (property "Reference" "#PWR114"
       (at 181.61 76.2 0)
       (effects
         (font
@@ -1961,12 +1961,12 @@
       )
     )
     (pin "1"
-      (uuid acce267e-1c3a-5e4b-beff-443e0b658eba)
+      (uuid bb846035-7c0e-54ef-b66b-91206d2bc5ac)
     )
     (instances
       (project "RadBoard"
         (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/58293173-627a-5888-a4eb-43fdbbc6f9a4"
-          (reference "#PWR107")
+          (reference "#PWR114")
           (unit 1)
         )
       )
@@ -2080,8 +2080,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid a699f545-c8b0-5ea9-9218-c7bc40305f07)
-    (property "Reference" "#PWR108"
+    (uuid 48c10b22-040b-5628-a970-b1d9d821e9bb)
+    (property "Reference" "#PWR115"
       (at 181.61 101.6 0)
       (effects
         (font
@@ -2117,12 +2117,12 @@
       )
     )
     (pin "1"
-      (uuid 6a465b7c-26d5-5632-9d9c-63b8e1ce4235)
+      (uuid 51d57b07-b285-5979-93ec-c4c894f1e5f6)
     )
     (instances
       (project "RadBoard"
         (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/58293173-627a-5888-a4eb-43fdbbc6f9a4"
-          (reference "#PWR108")
+          (reference "#PWR115")
           (unit 1)
         )
       )

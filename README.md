@@ -13,7 +13,7 @@ temperature sensors, and gets **both power and network from one PoE cable**
 | MCU | ESP32-WROOM-32E |
 | Network | LAN8720A 10/100 PHY (RMII), Abracon ARJP11A PoE magjack |
 | Power in | 802.3af PoE → Silvertel Ag9912 isolated 12 V module (USB-C also works for bench use) |
-| Valve output | 24 V (MT3608 boost), low-side MOSFET, PTC fuse, TVS, current sense (INA180) |
+| Valve output | 24 V (MT3608 boost), high-side smart switch (0.4 A limit, latch-off) + low-side MOSFET, TVS, current sense (INA180) |
 | Sensor input | 3-pin terminal for 1-Wire DS18B20 (several on one bus) |
 | Extras | USB-C programming (CH340C + auto-reset), status/power/valve LEDs, user button, 6-pin expansion header |
 | Firmware | ESPHome config with thermostat, valve fault detection and rail monitoring |
@@ -41,8 +41,9 @@ diff pairs. The rest is a machine first pass: hand-review RMII lengths, switcher
 loops and the PoE corner before ordering
 ([docs/design.md §8](docs/design.md#8-pcb-layout-and-routing)).
 ngspice simulations of the analog blocks ([§9](docs/design.md#9-circuit-simulation),
-`hardware/sim/`) pass except one real issue: a short on the valve wiring browns
-out the board. Read [docs/design.md §10](docs/design.md#10-before-you-order-things-to-verify)
+`hardware/sim/`) pass, including shorts on the valve wiring (handled by U9,
+a current-limited high-side switch). The one fail is 1-Wire on 50 m of cable
+with the default 4k7 pull-up. Read [docs/design.md §10](docs/design.md#10-before-you-order-things-to-verify)
 for the items to check against datasheets before you order.
 
 ## Working on the design

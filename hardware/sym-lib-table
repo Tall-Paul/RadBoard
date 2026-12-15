@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "RadBoard")(type "KiCad")(uri "${KIPRJMOD}/lib/RadBoard.kicad_sym")(options "")(descr "Project symbols"))
+)

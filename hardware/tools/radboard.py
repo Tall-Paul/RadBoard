@@ -37,6 +37,7 @@ F0805 = "Fuse:Fuse_0805_2012Metric"
 SW_TACT = "Button_Switch_SMD:SW_SPST_TL3342"
 TB2 = "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 TB3 = "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
+HVSSOP8 = "Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm"
 HDR6 = "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
 MH = "MountingHole:MountingHole_3.2mm_M3"
 
@@ -298,15 +299,26 @@ R(u, "R28", "10k", "USB_RTS", "AR_B2", (218.44, 139.7))
 
 # =================================================================== VALVE
 v = d.sheet("Valve", "valve.kicad_sch", "24 V thermal actuator driver + current sense")
-v.note(20, 25, "Low-side switch with current sense. Thermal (wax) actuators are mostly resistive/PTC, but the cable and any\n"
+v.note(20, 25, "U9 (high side, 0.4 A limit, latch-off) and Q3 (low side) both follow IO32: a wiring short latches U9 off in ~2 ms.\n"
+               "Low-side switch with current sense. Thermal (wax) actuators are mostly resistive/PTC, but the cable and any\n"
                "relay-style loads are inductive, so there is a freewheel diode and a TVS. INA180A2 (x50) on 0.1 ohm gives\n"
                "5 V/A: 300 mA inrush = 1.5 V. Firmware uses this to detect open circuit (no valve), a short, and the PTC settling.\n"
-               "IO32 can be PWMed (about 1 kHz or slower) to cut hold power once the actuator is open.", 1.6)
+               "IO32 can be PWMed (100 Hz or slower: U9 switches in ~0.1-0.3 ms) to cut hold power once the actuator is open.", 1.6)
 v.add("J2", "Connector:Screw_Terminal_01x02", "VALVE 24V", TB2, (50.8, 88.9),
       {"1": "VALVE_P", "2": "VALVE_N"}, mpn="Phoenix MKDS 1,5/2-5,08",
       desc="Pin 1 = +24 V (switched return on pin 2)")
-v.add("F1", "Device:Polyfuse_Small", "0.5A hold", F1812, (88.9, 66.04),
-      {"1": "+24V", "2": "VALVE_P"}, mpn="1812 PTC Ihold 0.5 A, Vmax >= 30 V")
+# Protected high-side switch: limits a wiring short to 0.40 A and latches off
+# after ~2 ms, so a short can't collapse the PoE 12 V rail (see hardware/sim).
+v.add("U9", "RadBoard:TPS1H000-Q1", "TPS1H000AQDGNRQ1", HVSSOP8, (88.9, 66.04),
+      {"8": "+24V", "7": "VALVE_P", "1": "HS_IN", "2": "GND", "3": None,
+       "5": "HS_DELAY", "4": "HS_CL", "6": "GND", "9": "GND"},
+      mpn="TI TPS1H000AQDGNRQ1",
+      desc="40 V smart high-side switch, current limit 0.4 A, latch-off; IN follows VALVE_EN")
+g = Grid(25.4, 50.8, 4, dx=17.78)
+R(v, "R36", "10k", "VALVE_EN", "HS_IN", g(), desc="TI-recommended series resistor on IN")
+R(v, "R37", "1k2 1%", "HS_CL", "GND", g(), desc="I_lim = 0.8 V x 600 / 1.2k = 0.40 A")
+C(v, "C31", "4n7", "HS_DELAY", "GND", g(), desc="Latch-off delay ~0.4 ms + 1.5 ms")
+C(v, "C32", "100n 50V", "+24V", "GND", g(), desc="U9 VS decoupling")
 TVS(v, "D7", "SMAJ26CA", "VALVE_P", "GND", (114.3, 76.2), mpn="Littelfuse SMAJ26CA")
 DS(v, "D8", "SS14", "VALVE_N", "VALVE_P", (114.3, 101.6), mpn="SS14")
 R(v, "R33", "10k", "VALVE_P", "LED_VALVE", (139.7, 76.2), desc="Valve-energised indicator across the load")

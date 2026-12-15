@@ -1012,155 +1012,6 @@
         )
       )
     )
-    (symbol "Device:Polyfuse_Small"
-      (pin_numbers hide)
-      (pin_names
-        (offset 0)
-      )
-      (in_bom yes)
-      (on_board yes)
-      (property "Reference" "F"
-        (at -1.905 0 90)
-        (effects
-          (font
-            (size 1.27 1.27)
-          )
-        )
-      )
-      (property "Value" "Polyfuse_Small"
-        (at 1.905 0 90)
-        (effects
-          (font
-            (size 1.27 1.27)
-          )
-        )
-      )
-      (property "Footprint" ""
-        (at 1.27 -5.08 0)
-        (effects
-          (font
-            (size 1.27 1.27)
-          )
-          (justify left)
-          hide
-        )
-      )
-      (property "Datasheet" "~"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)
-          )
-          hide
-        )
-      )
-      (property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)
-          )
-          hide
-        )
-      )
-      (property "ki_description" "Resettable fuse, polymeric positive temperature coefficient, small symbol"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)
-          )
-          hide
-        )
-      )
-      (property "ki_fp_filters" "*polyfuse* *PTC*"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)
-          )
-          hide
-        )
-      )
-      (symbol "Polyfuse_Small_0_1"
-        (rectangle
-          (start -0.508 1.27)
-          (end 0.508 -1.27)
-          (stroke
-            (width 0)
-            (type default)
-          )
-          (fill
-            (type none)
-          )
-        )
-        (polyline
-          (pts
-            (xy 0 2.54)
-            (xy 0 -2.54)
-          )
-          (stroke
-            (width 0)
-            (type default)
-          )
-          (fill
-            (type none)
-          )
-        )
-        (polyline
-          (pts
-            (xy -1.016 1.27)
-            (xy -1.016 0.762)
-            (xy 1.016 -0.762)
-            (xy 1.016 -1.27)
-          )
-          (stroke
-            (width 0)
-            (type default)
-          )
-          (fill
-            (type none)
-          )
-        )
-      )
-      (symbol "Polyfuse_Small_1_1"
-        (pin passive line
-          (at 0 2.54 270)
-          (length 0.635)
-          (name "~"
-            (effects
-              (font
-                (size 1.27 1.27)
-              )
-            )
-          )
-          (number "1"
-            (effects
-              (font
-                (size 1.27 1.27)
-              )
-            )
-          )
-        )
-        (pin passive line
-          (at 0 -2.54 90)
-          (length 0.635)
-          (name "~"
-            (effects
-              (font
-                (size 1.27 1.27)
-              )
-            )
-          )
-          (number "2"
-            (effects
-              (font
-                (size 1.27 1.27)
-              )
-            )
-          )
-        )
-      )
-    )
     (symbol "Device:Q_NMOS_GSD"
       (pin_names
         (offset 0)
@@ -1577,6 +1428,244 @@
             )
           )
           (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+      )
+    )
+    (symbol "RadBoard:TPS1H000-Q1"
+      (pin_names
+        (offset 1.016)
+      )
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at -7.62 8.89 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (justify left)
+        )
+      )
+      (property "Value" "TPS1H000-Q1"
+        (at 0 8.89 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (justify left)
+        )
+      )
+      (property "Footprint" "Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm"
+        (at 0 -12.7 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          hide
+        )
+      )
+      (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps1h000-q1.pdf"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          hide
+        )
+      )
+      (property "ki_keywords" "high-side switch current limit smart"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          hide
+        )
+      )
+      (property "ki_description" "40 V 1 ohm smart high-side switch, adjustable current limit, HVSSOP-8 (DGN)"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          hide
+        )
+      )
+      (symbol "TPS1H000-Q1_0_1"
+        (rectangle
+          (start -7.62 7.62)
+          (end 7.62 -7.62)
+          (stroke
+            (width 0.254)
+            (type default)
+          )
+          (fill
+            (type background)
+          )
+        )
+      )
+      (symbol "TPS1H000-Q1_1_1"
+        (pin power_in line
+          (at -10.16 5.08 0)
+          (length 2.54)
+          (name "VS"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "8"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+        (pin input line
+          (at -10.16 0 0)
+          (length 2.54)
+          (name "IN"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+        (pin input line
+          (at -10.16 -2.54 0)
+          (length 2.54)
+          (name "DIAG_EN"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+        (pin power_out line
+          (at 10.16 5.08 180)
+          (length 2.54)
+          (name "OUT"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "7"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+        (pin open_collector line
+          (at 10.16 0 180)
+          (length 2.54)
+          (name "~{FAULT}"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+        (pin bidirectional line
+          (at 10.16 -2.54 180)
+          (length 2.54)
+          (name "DELAY"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 10.16 -5.08 180)
+          (length 2.54)
+          (name "CL"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+        (pin power_in line
+          (at 0 -10.16 90)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 2.54 -10.16 90)
+          (length 2.54)
+          (name "EP"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "9"
             (effects
               (font
                 (size 1.27 1.27)
@@ -2056,15 +2145,15 @@
     (uuid c709a655-ec8b-5fc3-82c1-0028b23ab8db)
   )
   (symbol
-    (lib_id "Device:Polyfuse_Small")
+    (lib_id "RadBoard:TPS1H000-Q1")
     (at 88.9 66.04 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid 399cf893-451f-577b-9841-bd1f0033b2f8)
-    (property "Reference" "F1"
-      (at 91.44 65.04 0)
+    (uuid cc46e646-4675-505e-8978-8ccd138c14f8)
+    (property "Reference" "U9"
+      (at 81.28 56.92 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -2072,8 +2161,8 @@
         (justify left)
       )
     )
-    (property "Value" "0.5A hold"
-      (at 91.44 67.64 0)
+    (property "Value" "TPS1H000AQDGNRQ1"
+      (at 81.28 76.16 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -2081,7 +2170,7 @@
         (justify left)
       )
     )
-    (property "Footprint" "Fuse:Fuse_1812_4532Metric"
+    (property "Footprint" "Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm"
       (at 88.9 66.04 0)
       (effects
         (font
@@ -2090,7 +2179,7 @@
         hide
       )
     )
-    (property "Datasheet" "~"
+    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps1h000-q1.pdf"
       (at 88.9 66.04 0)
       (effects
         (font
@@ -2099,7 +2188,7 @@
         hide
       )
     )
-    (property "MPN" "1812 PTC Ihold 0.5 A, Vmax >= 30 V"
+    (property "MPN" "TI TPS1H000AQDGNRQ1"
       (at 88.9 66.04 0)
       (effects
         (font
@@ -2107,17 +2196,47 @@
         )
         hide
       )
+    )
+    (property "Notes" "40 V smart high-side switch, current limit 0.4 A, latch-off; IN follows VALVE_EN"
+      (at 88.9 66.04 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (pin "8"
+      (uuid b26f637c-638c-591d-8ed7-16a53112ef19)
     )
     (pin "1"
-      (uuid 48b4982a-d148-5b54-92c5-3c4f70e29309)
+      (uuid 73ef47df-b23c-5978-abba-0eaf5ef2365f)
     )
     (pin "2"
-      (uuid 941d28b3-d3af-516e-b4cf-e8a4b79e212a)
+      (uuid 88a4a7ca-8d41-5bdd-893e-5eef25a94dbf)
+    )
+    (pin "7"
+      (uuid 74a3e228-4c91-5a34-a1a6-ca309623eba3)
+    )
+    (pin "3"
+      (uuid 3f76957a-7194-53e6-89ba-ee48ff11ef2d)
+    )
+    (pin "5"
+      (uuid 12035076-3ce4-58ca-9093-31b341e1204d)
+    )
+    (pin "4"
+      (uuid b1a130fd-e882-566d-8495-6e444cc1a5a0)
+    )
+    (pin "6"
+      (uuid e3ba891e-1114-5044-8f69-10f50dfdbd3b)
+    )
+    (pin "9"
+      (uuid 78bd4723-9b08-513d-a419-1063085c8678)
     )
     (instances
       (project "RadBoard"
         (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
-          (reference "F1")
+          (reference "U9")
           (unit 1)
         )
       )
@@ -2125,25 +2244,25 @@
   )
   (wire
     (pts
-      (xy 88.9 63.5)
-      (xy 88.9 60.96)
+      (xy 78.74 60.96)
+      (xy 76.2 60.96)
     )
     (stroke
       (width 0)
       (type default)
     )
-    (uuid 2b98772e-e5cb-51e6-b836-0a85f9b84324)
+    (uuid 7885b9de-dbf4-5414-91d6-fe259ec3680e)
   )
   (symbol
     (lib_id "power:+24V")
-    (at 88.9 60.96 0)
+    (at 76.2 60.96 90)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid d69e6543-7518-51a0-ab1b-aec75433eccb)
     (property "Reference" "#PWR093"
-      (at 88.9 60.96 0)
+      (at 76.2 60.96 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -2152,7 +2271,7 @@
       )
     )
     (property "Value" "+24V"
-      (at 88.9 57.76 0)
+      (at 73 60.96 0)
       (effects
         (font
           (size 1 1)
@@ -2160,7 +2279,7 @@
       )
     )
     (property "Footprint" ""
-      (at 88.9 60.96 0)
+      (at 76.2 60.96 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -2169,7 +2288,7 @@
       )
     )
     (property "Datasheet" ""
-      (at 88.9 60.96 0)
+      (at 76.2 60.96 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -2191,17 +2310,17 @@
   )
   (wire
     (pts
-      (xy 88.9 68.58)
-      (xy 88.9 71.12)
+      (xy 78.74 66.04)
+      (xy 76.2 66.04)
     )
     (stroke
       (width 0)
       (type default)
     )
-    (uuid a444e956-6cbd-5a5f-97b2-9e296f9f7799)
+    (uuid ea93bdd8-c324-5330-8205-0b401a8dc93c)
   )
-  (label "VALVE_P"
-    (at 88.9 71.12 270)
+  (label "HS_IN"
+    (at 76.2 66.04 180)
     (fields_autoplaced)
     (effects
       (font
@@ -2209,7 +2328,910 @@
       )
       (justify right bottom)
     )
-    (uuid 0698a06f-1d00-5dc1-80c9-5c5e0e124fad)
+    (uuid 4a79da7d-72b0-5280-8c39-fe9a65255fca)
+  )
+  (wire
+    (pts
+      (xy 78.74 68.58)
+      (xy 76.2 68.58)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid c522a199-b341-591c-9f25-a0d872590880)
+  )
+  (symbol
+    (lib_id "power:GND")
+    (at 76.2 68.58 270)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid 1f968ba4-1792-569f-a437-f7f1fa6e891e)
+    (property "Reference" "#PWR094"
+      (at 76.2 68.58 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Value" "GND"
+      (at 73 68.58 0)
+      (effects
+        (font
+          (size 1 1)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 76.2 68.58 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Datasheet" ""
+      (at 76.2 68.58 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (pin "1"
+      (uuid 183815ce-2f12-5855-8829-764ff9a30c56)
+    )
+    (instances
+      (project "RadBoard"
+        (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
+          (reference "#PWR094")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 99.06 60.96)
+      (xy 101.6 60.96)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid df18ca57-bda1-5884-a256-89483e294ac0)
+  )
+  (label "VALVE_P"
+    (at 101.6 60.96 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 5fbfc64c-18e0-5032-bc33-d3bd5d515151)
+  )
+  (no_connect
+    (at 99.06 66.04)
+    (uuid 521c93f9-cc04-5aff-b3bd-e7667173226a)
+  )
+  (wire
+    (pts
+      (xy 99.06 68.58)
+      (xy 101.6 68.58)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid f80fc4cd-58b2-5f83-9b5b-5bbba8a5b801)
+  )
+  (label "HS_DELAY"
+    (at 101.6 68.58 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 18a9cfab-62e7-50aa-bec5-da606b8609af)
+  )
+  (wire
+    (pts
+      (xy 99.06 71.12)
+      (xy 101.6 71.12)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid 4d9f3c87-8b72-5dee-936f-2593dffee5fa)
+  )
+  (label "HS_CL"
+    (at 101.6 71.12 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid a5983c37-9a6b-5ab3-a607-d87e8d9168f6)
+  )
+  (wire
+    (pts
+      (xy 88.9 76.2)
+      (xy 88.9 78.74)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid 00f49514-5550-5d45-927f-dbd3d1ecc1b0)
+  )
+  (symbol
+    (lib_id "power:GND")
+    (at 88.9 78.74 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid ec698e95-92fa-5035-b813-4d3e29638b65)
+    (property "Reference" "#PWR095"
+      (at 88.9 78.74 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Value" "GND"
+      (at 88.9 81.94 0)
+      (effects
+        (font
+          (size 1 1)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 88.9 78.74 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Datasheet" ""
+      (at 88.9 78.74 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (pin "1"
+      (uuid 69cf9bc8-8987-5822-8ca4-d76b06ec0fcd)
+    )
+    (instances
+      (project "RadBoard"
+        (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
+          (reference "#PWR095")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 91.44 76.2)
+      (xy 91.44 78.74)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid 2be71524-1957-5ca9-a900-9e746b5c8a5f)
+  )
+  (symbol
+    (lib_id "power:GND")
+    (at 91.44 78.74 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid 19758b1b-365f-5b3e-a945-43cf4dfd312a)
+    (property "Reference" "#PWR096"
+      (at 91.44 78.74 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Value" "GND"
+      (at 91.44 81.94 0)
+      (effects
+        (font
+          (size 1 1)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 91.44 78.74 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Datasheet" ""
+      (at 91.44 78.74 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (pin "1"
+      (uuid edd63a68-a112-59ef-8b5c-d889c776d901)
+    )
+    (instances
+      (project "RadBoard"
+        (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
+          (reference "#PWR096")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "Device:R")
+    (at 25.4 50.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 97297742-0cea-50d8-b905-229cd3e7b9cf)
+    (property "Reference" "R36"
+      (at 27.94 49.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Value" "10k"
+      (at 27.94 52.4 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 25.4 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Datasheet" "~"
+      (at 25.4 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Notes" "TI-recommended series resistor on IN"
+      (at 25.4 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (pin "1"
+      (uuid c0a55d24-6bdc-50cc-b032-71bada5314e2)
+    )
+    (pin "2"
+      (uuid c50293c0-f8dc-5cdd-8dc8-0bae909c5358)
+    )
+    (instances
+      (project "RadBoard"
+        (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
+          (reference "R36")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 25.4 46.99)
+      (xy 25.4 44.45)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid 72e7e1f8-2f62-5eee-b1aa-035321e27202)
+  )
+  (global_label "VALVE_EN"
+    (shape bidirectional)
+    (at 25.4 44.45 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left)
+    )
+    (uuid d0c466b5-d5f1-5b5d-a6ae-ef48afdb88b5)
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 25.4 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+        hide
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 25.4 54.61)
+      (xy 25.4 57.15)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid 0a6564ac-0a13-5e45-90d8-b68cb11ce184)
+  )
+  (label "HS_IN"
+    (at 25.4 57.15 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid 244430a5-ccb2-59a3-874b-6bb95306c3d5)
+  )
+  (symbol
+    (lib_id "Device:R")
+    (at 43.18 50.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid fdc5a9c6-249d-5443-ae62-4df85cba9d81)
+    (property "Reference" "R37"
+      (at 45.72 49.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Value" "1k2 1%"
+      (at 45.72 52.4 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 43.18 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Datasheet" "~"
+      (at 43.18 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Notes" "I_lim = 0.8 V x 600 / 1.2k = 0.40 A"
+      (at 43.18 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (pin "1"
+      (uuid 2282b588-363f-5738-9787-b5e6a6199703)
+    )
+    (pin "2"
+      (uuid dba70696-b854-5697-8e8b-03b6cab36705)
+    )
+    (instances
+      (project "RadBoard"
+        (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
+          (reference "R37")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 43.18 46.99)
+      (xy 43.18 44.45)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid ec9a7864-0c51-5574-9b8b-7a745eb909a5)
+  )
+  (label "HS_CL"
+    (at 43.18 44.45 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 2bb411f8-5095-5587-baec-21b57c21b7fd)
+  )
+  (wire
+    (pts
+      (xy 43.18 54.61)
+      (xy 43.18 57.15)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid b7db22b4-38ed-5618-830f-27992930986b)
+  )
+  (symbol
+    (lib_id "power:GND")
+    (at 43.18 57.15 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid 2f787e6c-437c-56fa-9aa3-4c9e707d6878)
+    (property "Reference" "#PWR097"
+      (at 43.18 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Value" "GND"
+      (at 43.18 60.35 0)
+      (effects
+        (font
+          (size 1 1)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 43.18 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Datasheet" ""
+      (at 43.18 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (pin "1"
+      (uuid 7372f782-f93f-53ad-a27f-f0429e4570a8)
+    )
+    (instances
+      (project "RadBoard"
+        (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
+          (reference "#PWR097")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 60.96 50.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid d818e814-0878-5962-8715-7b7c1f7094ac)
+    (property "Reference" "C31"
+      (at 63.5 49.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Value" "4n7"
+      (at 63.5 52.4 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 60.96 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Datasheet" "~"
+      (at 60.96 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Notes" "Latch-off delay ~0.4 ms + 1.5 ms"
+      (at 60.96 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (pin "1"
+      (uuid 6fbc460e-486d-5ad5-944f-a4ccc098d214)
+    )
+    (pin "2"
+      (uuid 03cc5b55-3e7e-5127-ae89-a86cfdc1205f)
+    )
+    (instances
+      (project "RadBoard"
+        (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
+          (reference "C31")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 60.96 46.99)
+      (xy 60.96 44.45)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid 9f3759f9-a388-5af3-a001-9cb5751c2bcb)
+  )
+  (label "HS_DELAY"
+    (at 60.96 44.45 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 42f26fe1-505c-55fb-aa1b-259bed403bff)
+  )
+  (wire
+    (pts
+      (xy 60.96 54.61)
+      (xy 60.96 57.15)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid 60f344a3-2d32-525c-81e4-d8ccabead91a)
+  )
+  (symbol
+    (lib_id "power:GND")
+    (at 60.96 57.15 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid f8df3b0a-b071-5a93-85dd-0a788e2eacdf)
+    (property "Reference" "#PWR098"
+      (at 60.96 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Value" "GND"
+      (at 60.96 60.35 0)
+      (effects
+        (font
+          (size 1 1)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 60.96 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Datasheet" ""
+      (at 60.96 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (pin "1"
+      (uuid 93546dbf-db5e-5eb9-89f5-0f6296de82d1)
+    )
+    (instances
+      (project "RadBoard"
+        (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
+          (reference "#PWR098")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 78.74 50.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 5a03437f-d68c-5b63-9573-d6821387c47a)
+    (property "Reference" "C32"
+      (at 81.28 49.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Value" "100n 50V"
+      (at 81.28 52.4 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 78.74 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Datasheet" "~"
+      (at 78.74 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Notes" "U9 VS decoupling"
+      (at 78.74 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (pin "1"
+      (uuid 2b7d1c7c-502f-5fc6-9dcd-193873908bf8)
+    )
+    (pin "2"
+      (uuid 5de4e2e6-f6d9-5817-b8d8-8544033d871d)
+    )
+    (instances
+      (project "RadBoard"
+        (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
+          (reference "C32")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 78.74 46.99)
+      (xy 78.74 44.45)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid d1960046-9a59-55ba-b072-6f9c3fe03525)
+  )
+  (symbol
+    (lib_id "power:+24V")
+    (at 78.74 44.45 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid 417f88e9-0722-58b8-9417-12fa7a7d5d2e)
+    (property "Reference" "#PWR099"
+      (at 78.74 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Value" "+24V"
+      (at 78.74 41.25 0)
+      (effects
+        (font
+          (size 1 1)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 78.74 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Datasheet" ""
+      (at 78.74 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (pin "1"
+      (uuid 1979a2c4-e5a1-56c1-97ee-2d1475b24ab4)
+    )
+    (instances
+      (project "RadBoard"
+        (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
+          (reference "#PWR099")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 78.74 54.61)
+      (xy 78.74 57.15)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid 57ec51d3-16fc-515a-9b5f-a39a7d9f48fc)
+  )
+  (symbol
+    (lib_id "power:GND")
+    (at 78.74 57.15 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid ed48526d-2db2-587b-92c7-7c8ef5c8e7c1)
+    (property "Reference" "#PWR100"
+      (at 78.74 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Value" "GND"
+      (at 78.74 60.35 0)
+      (effects
+        (font
+          (size 1 1)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 78.74 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (property "Datasheet" ""
+      (at 78.74 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        hide
+      )
+    )
+    (pin "1"
+      (uuid 9583cdf6-fc2f-5728-bf69-3aa2e818e789)
+    )
+    (instances
+      (project "RadBoard"
+        (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
+          (reference "#PWR100")
+          (unit 1)
+        )
+      )
+    )
   )
   (symbol
     (lib_id "Device:D_TVS")
@@ -2319,8 +3341,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid 1f968ba4-1792-569f-a437-f7f1fa6e891e)
-    (property "Reference" "#PWR094"
+    (uuid 9f67cc20-347c-5fbc-a2b8-2cfdbd169571)
+    (property "Reference" "#PWR101"
       (at 120.65 76.2 0)
       (effects
         (font
@@ -2356,12 +3378,12 @@
       )
     )
     (pin "1"
-      (uuid 183815ce-2f12-5855-8829-764ff9a30c56)
+      (uuid b00f0c40-253a-5669-9128-92bd6ae50368)
     )
     (instances
       (project "RadBoard"
         (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
-          (reference "#PWR094")
+          (reference "#PWR101")
           (unit 1)
         )
       )
@@ -3071,8 +4093,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid ec698e95-92fa-5035-b813-4d3e29638b65)
-    (property "Reference" "#PWR095"
+    (uuid ee76a661-1afc-5a32-a7aa-6d05c959cc3a)
+    (property "Reference" "#PWR102"
       (at 83.82 166.37 0)
       (effects
         (font
@@ -3108,12 +4130,12 @@
       )
     )
     (pin "1"
-      (uuid 69cf9bc8-8987-5822-8ca4-d76b06ec0fcd)
+      (uuid 3f12ddce-b312-5ad5-808e-222869306d11)
     )
     (instances
       (project "RadBoard"
         (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
-          (reference "#PWR095")
+          (reference "#PWR102")
           (unit 1)
         )
       )
@@ -3236,8 +4258,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid 19758b1b-365f-5b3e-a945-43cf4dfd312a)
-    (property "Reference" "#PWR096"
+    (uuid 50d74b0e-b66a-5379-a077-d0fcd571d31e)
+    (property "Reference" "#PWR103"
       (at 127 171.45 0)
       (effects
         (font
@@ -3273,12 +4295,12 @@
       )
     )
     (pin "1"
-      (uuid edd63a68-a112-59ef-8b5c-d889c776d901)
+      (uuid 573fc31b-14ca-536d-8d47-592de70e0bc0)
     )
     (instances
       (project "RadBoard"
         (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
-          (reference "#PWR096")
+          (reference "#PWR103")
           (unit 1)
         )
       )
@@ -3401,8 +4423,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid 2f787e6c-437c-56fa-9aa3-4c9e707d6878)
-    (property "Reference" "#PWR097"
+    (uuid a83dd00d-220f-5719-8ce1-fc6db735d992)
+    (property "Reference" "#PWR104"
       (at 180.34 175.26 0)
       (effects
         (font
@@ -3438,12 +4460,12 @@
       )
     )
     (pin "1"
-      (uuid 7372f782-f93f-53ad-a27f-f0429e4570a8)
+      (uuid 7b1c77c9-6026-5b0a-9fe4-0b0b5932389f)
     )
     (instances
       (project "RadBoard"
         (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
-          (reference "#PWR097")
+          (reference "#PWR104")
           (unit 1)
         )
       )
@@ -3489,8 +4511,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid f8df3b0a-b071-5a93-85dd-0a788e2eacdf)
-    (property "Reference" "#PWR098"
+    (uuid 594fcf17-e418-51fc-b882-88732776a15e)
+    (property "Reference" "#PWR105"
       (at 172.72 167.64 0)
       (effects
         (font
@@ -3526,12 +4548,12 @@
       )
     )
     (pin "1"
-      (uuid 93546dbf-db5e-5eb9-89f5-0f6296de82d1)
+      (uuid 95f874b1-b70f-59c8-8b7f-b94a5a5f84b6)
     )
     (instances
       (project "RadBoard"
         (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
-          (reference "#PWR098")
+          (reference "#PWR105")
           (unit 1)
         )
       )
@@ -3555,8 +4577,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid 417f88e9-0722-58b8-9417-12fa7a7d5d2e)
-    (property "Reference" "#PWR099"
+    (uuid aa9389e1-9c31-5493-95e5-77db40100160)
+    (property "Reference" "#PWR106"
       (at 180.34 154.94 0)
       (effects
         (font
@@ -3592,12 +4614,12 @@
       )
     )
     (pin "1"
-      (uuid 1979a2c4-e5a1-56c1-97ee-2d1475b24ab4)
+      (uuid 77b39688-dd32-507d-9570-40795cd624f4)
     )
     (instances
       (project "RadBoard"
         (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
-          (reference "#PWR099")
+          (reference "#PWR106")
           (unit 1)
         )
       )
@@ -3680,8 +4702,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid ed48526d-2db2-587b-92c7-7c8ef5c8e7c1)
-    (property "Reference" "#PWR100"
+    (uuid aa768083-e2cd-557f-bfc0-c0b9e3f97b09)
+    (property "Reference" "#PWR107"
       (at 213.36 146.05 0)
       (effects
         (font
@@ -3717,12 +4739,12 @@
       )
     )
     (pin "1"
-      (uuid 9583cdf6-fc2f-5728-bf69-3aa2e818e789)
+      (uuid 1caa3c06-7436-58e9-9bcb-fd45832a93d0)
     )
     (instances
       (project "RadBoard"
         (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
-          (reference "#PWR100")
+          (reference "#PWR107")
           (unit 1)
         )
       )
@@ -3746,8 +4768,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid 9f67cc20-347c-5fbc-a2b8-2cfdbd169571)
-    (property "Reference" "#PWR101"
+    (uuid 8cb3214e-70dd-5f1a-b06b-109b60f37749)
+    (property "Reference" "#PWR108"
       (at 213.36 158.75 0)
       (effects
         (font
@@ -3783,12 +4805,12 @@
       )
     )
     (pin "1"
-      (uuid b00f0c40-253a-5669-9128-92bd6ae50368)
+      (uuid 4cb0cd67-787a-5354-a913-592ec6705bd1)
     )
     (instances
       (project "RadBoard"
         (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
-          (reference "#PWR101")
+          (reference "#PWR108")
           (unit 1)
         )
       )
@@ -4018,8 +5040,8 @@
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid ee76a661-1afc-5a32-a7aa-6d05c959cc3a)
-    (property "Reference" "#PWR102"
+    (uuid 5da1efb3-6c74-52fc-9402-0e5bde4d57d1)
+    (property "Reference" "#PWR109"
       (at 248.92 158.75 0)
       (effects
         (font
@@ -4055,18 +5077,18 @@
       )
     )
     (pin "1"
-      (uuid 3f12ddce-b312-5ad5-808e-222869306d11)
+      (uuid c2ca6116-a91c-5088-bc36-bf9aabcfb7cf)
     )
     (instances
       (project "RadBoard"
         (path "/20eeaec2-0fb7-5f91-baed-b04d8e8f0c47/46ec635c-6399-5a58-8849-3c15a3a23f23"
-          (reference "#PWR102")
+          (reference "#PWR109")
           (unit 1)
         )
       )
     )
   )
-  (text "Low-side switch with current sense. Thermal (wax) actuators are mostly resistive/PTC, but the cable and any\nrelay-style loads are inductive, so there is a freewheel diode and a TVS. INA180A2 (x50) on 0.1 ohm gives\n5 V/A: 300 mA inrush = 1.5 V. Firmware uses this to detect open circuit (no valve), a short, and the PTC settling.\nIO32 can be PWMed (about 1 kHz or slower) to cut hold power once the actuator is open."
+  (text "U9 (high side, 0.4 A limit, latch-off) and Q3 (low side) both follow IO32: a wiring short latches U9 off in ~2 ms.\nLow-side switch with current sense. Thermal (wax) actuators are mostly resistive/PTC, but the cable and any\nrelay-style loads are inductive, so there is a freewheel diode and a TVS. INA180A2 (x50) on 0.1 ohm gives\n5 V/A: 300 mA inrush = 1.5 V. Firmware uses this to detect open circuit (no valve), a short, and the PTC settling.\nIO32 can be PWMed (100 Hz or slower: U9 switches in ~0.1-0.3 ms) to cut hold power once the actuator is open."
     (at 20 25 0)
     (effects
       (font
