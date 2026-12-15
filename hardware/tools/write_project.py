@@ -23,7 +23,9 @@ pro = {
     "net_settings": {
         "classes": [
             nc("Default", 0.2, 0.25),
-            nc("Power", 0.25, 0.5, via=0.8, drill=0.4),     # 12 V / 24 V / valve current
+            nc("Power", 0.25, 0.5, via=0.8, drill=0.4),     # 12 V / boost / valve current
+            # +24V and VALVE_P carry <= 0.4 A (U9 limits it); 0.4 / 0.2 fits U9's 0.65 mm pitch
+            nc("Valve24", 0.2, 0.4, via=0.8, drill=0.4),
             nc("PoE", 0.5, 0.5, via=0.8, drill=0.4),        # 57 V line side + Bob Smith node (2.5 mm rule in .kicad_dru)
             nc("Chassis", 0.3, 0.5, via=0.8, drill=0.4),    # RJ45 shield
             nc("Ethernet", 0.2, 0.28, dp_w=0.28, dp_gap=0.22),  # coupled pairs, see diffpair.py
@@ -34,7 +36,8 @@ pro = {
         "netclass_assignments": None,
         "netclass_patterns": (
             [{"netclass": "Power", "pattern": p} for p in
-             ("+12V", "+24V", "*VSYS", "*SW_24V", "*SW_3V3", "*VALVE_P", "*VALVE_N", "*VALVE_SHUNT")]
+             ("+12V", "*VSYS", "*SW_24V", "*SW_3V3", "*VALVE_N", "*VALVE_SHUNT")]
+            + [{"netclass": "Valve24", "pattern": p} for p in ("+24V", "*VALVE_P")]
             + [{"netclass": "PoE", "pattern": p} for p in ("POE_VP", "POE_VN", "*BOB_SMITH")]
             + [{"netclass": "Chassis", "pattern": p} for p in ("*CHASSIS",)]
             + [{"netclass": "Ethernet", "pattern": p} for p in ("*ETH_TX*", "*ETH_RX*")]

@@ -74,11 +74,6 @@ PREROUTES = [
     ("F.Cu", 0.25, None, [P("J1", "5"), P("J1", "4")]),
     # both Ethernet pairs, coupled end to end, with their termination stubs
     # (geometry in diffpair.py)
-    # U9 (0.65 mm pitch): Power-class tracks (0.5 mm / 0.25 mm) can't reach the
-    # pads, so narrow stubs fan pins 8 (+24V), 7 (VALVE_P), 5 (HS_DELAY) apart
-    ("F.Cu", 0.3, None, [P("U9", "8"), P("U9", "8", 0.9, 0), P("U9", "8", 0.9, -0.8)]),
-    ("F.Cu", 0.3, None, [P("U9", "7"), P("U9", "7", 1.3, 0)]),
-    ("F.Cu", 0.25, None, [P("U9", "5"), P("U9", "5", 0.9, 0), P("U9", "5", 0.9, 1.25)]),
 ]
 PREROUTES += diffpair.preroutes(P, A)
 
