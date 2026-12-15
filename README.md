@@ -36,8 +36,9 @@ firmware/esphome/radboard.yaml      ESPHome config (validated with ESPHome 2026.
 ## Status
 
 **Rev A: schematic complete, PCB autorouted (2-layer, 0 DRC errors, 0 unconnected).**
-Not built or tested. The routing is a machine first pass: hand-review the Ethernet
-diff pairs, RMII lengths, switcher loops and the PoE corner before ordering
+Not built or tested. The Ethernet pairs are scripted, coupled and length-matched
+diff pairs. The rest is a machine first pass: hand-review RMII lengths, switcher
+loops and the PoE corner before ordering
 ([docs/design.md §8](docs/design.md#8-pcb-layout-and-routing)).
 Read [docs/design.md §9](docs/design.md#9-before-you-order-things-to-verify)
 for the items to check against datasheets before you order.
@@ -59,6 +60,7 @@ and its pin-to-net map is listed there. You can:
   plus `xvfb-run` on a headless machine):
   ```sh
   /usr/bin/python3 hardware/tools/autoroute.py freerouting-1.9.0.jar   # route from scratch (~5 min)
+  /usr/bin/python3 hardware/tools/diffpair.py                          # Ethernet pair lengths / skew
   /usr/bin/python3 hardware/tools/stitch.py                            # GND stitching vias
   /usr/bin/python3 hardware/tools/drc.py                               # DRC summary
   ```

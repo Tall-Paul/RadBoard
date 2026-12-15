@@ -26,6 +26,7 @@ import pcbnew
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sexpr  # noqa: E402
 from pcbio import save_board  # noqa: E402
+import diffpair  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PCB = os.path.join(os.path.dirname(HERE), "RadBoard.kicad_pcb")
@@ -56,8 +57,10 @@ ROUTE_GND = True
 
 # Locked pre-routes: (layer, width_mm, via_mm or None, path). Path points are
 # ("J1", "7") for a pad centre, ("J1", "7", dx, dy) for an offset from it (mm),
-# or "via" to drop a via and continue on the other layer.
+# A(x, y) for an absolute board position (mm), or "via" to drop a via and
+# continue on the other layer. A path starts on a pad (its net is the path's).
 P = lambda ref, num, dx=0.0, dy=0.0: (ref, num, dx, dy)  # noqa: E731
+A = lambda x, y: (None, None, x, y)                         # noqa: E731  absolute (mm)
 PREROUTES = [
     # line-side pins out of J1's pin field (Freerouting carries on from the ends)
     ("F.Cu", 0.3, None, [P("J1", "9"), P("J1", "9", 2.6, 1.2)]),       # POE_VP
@@ -67,13 +70,12 @@ PREROUTES = [
     # from the GND pour, which starts at y = PRI_Y + ISO_W / 2 = 32.5 mm.
     ("B.Cu", 0.3, 0.8, [P("J1", "7"), P("J1", "7", 2.5, 0.9), P("J1", "7", 2.5, 16.2),
                         P("C13", "1", 1.5, 1.315), "via", P("C13", "1")]),
-    # ETH_CT pins 4 and 5 linked under the jack
-    ("B.Cu", 0.25, None, [P("J1", "5"), P("J1", "4")]),
-    # ETH_RXN (pin 6) up the channel between J1's pin columns and out over pin 1:
-    # the only way out of the pin field that keeps 2.5 mm from pins 7/9/10.
-    ("F.Cu", 0.2, None, [P("J1", "6"), P("J1", "6", 1.27, -1.265), P("J1", "6", 1.27, -7.6),
-                         P("J1", "6", 5.2, -7.6)]),
+    # ETH_CT pins 4 and 5 linked across the jack (F.Cu: the pairs leave on B.Cu)
+    ("F.Cu", 0.25, None, [P("J1", "5"), P("J1", "4")]),
+    # both Ethernet pairs, coupled end to end, with their termination stubs
+    # (geometry in diffpair.py)
 ]
+PREROUTES += diffpair.preroutes(P, A)
 
 
 def add_preroutes(board):
@@ -100,7 +102,7 @@ def add_preroutes(board):
                 board.Add(v)
                 layer = other[layer]
                 continue
-            base = pads[pt[:2]][0]
+            base = pads[pt[:2]][0] if pt[0] else pcbnew.VECTOR2I(0, 0)
             cur = pcbnew.VECTOR2I(base.x + pcbnew.FromMM(pt[2]), base.y + pcbnew.FromMM(pt[3]))
             if prev is not None:
                 t = pcbnew.PCB_TRACK(board)

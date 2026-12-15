@@ -26,7 +26,7 @@ pro = {
             nc("Power", 0.25, 0.5, via=0.8, drill=0.4),     # 12 V / 24 V / valve current
             nc("PoE", 0.5, 0.5, via=0.8, drill=0.4),        # 57 V line side + Bob Smith node (2.5 mm rule in .kicad_dru)
             nc("Chassis", 0.3, 0.5, via=0.8, drill=0.4),    # RJ45 shield
-            nc("Ethernet", 0.2, 0.2, dp_w=0.2, dp_gap=0.2),  # 100 ohm diff pairs (check stack-up)
+            nc("Ethernet", 0.2, 0.28, dp_w=0.28, dp_gap=0.22),  # coupled pairs, see diffpair.py
             nc("RMII", 0.2, 0.2),
         ],
         "meta": {"version": 3},

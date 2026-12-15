@@ -40,6 +40,7 @@ comps = {c["ref"]: c for c in json.load(open(os.path.join(HERE, "netlist.json"))
 sys.path.insert(0, HERE)
 from sexpr import parse, find, find_all  # noqa: E402
 from pcbio import save_board  # noqa: E402
+import diffpair  # noqa: E402
 
 _net = parse(open(os.path.join(HERE, "RadBoard.net")).read())
 kicad_name = {}
@@ -174,8 +175,13 @@ pack(["C14", "R9"], (12, PRI_Y + 1.5, 30, PRI_Y + 9), rot=90)
 # Ethernet PHY: U4 in the middle of its area with a clear ring for fan-out, the
 # strip under the ESP32's bottom pin row left empty, line-side termination/CT
 # parts (towards J1) on the left, decoupling and strap/RMII parts on the right.
+# The 49.9 ohm terminations sit along the coupled pairs (positions from
+# diffpair.py, each ETH pad facing its own trace).
 place("U4", 44.6, 30.6)
-pack(["R10", "R11", "R12", "R13", "FB1", "R15"], (ISO_X + 9, 28.6, 43.4, 41), gap=0.6)
+for ref, (x, y, rot) in diffpair.TERM.items():
+    footprints[ref].SetOrientationDegrees(rot)
+    footprints[ref].SetPosition(V(x, y))
+pack(["FB1", "R15"], (ISO_X + 9, 31.2, 41.0, 41), gap=0.6)
 pack(["C15", "C16", "FB2", "C17", "C18", "C19", "C20", "C21", "C22", "R14", "R16", "R17", "R18", "C23"],
      (51.0, 28.6, 64, 41), gap=0.6)
 pack(["R19", "R20"], (43.4, 37.6, 51.0, 41), gap=0.6)
