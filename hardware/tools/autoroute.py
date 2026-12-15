@@ -53,8 +53,11 @@ POE_PIN_UM = 300
 J1_POE_PINS = ("7", "9", "10")
 CORNER = (29.0, 31.0)                # gen_pcb.py ISO_X, PRI_Y: no pour at x < 29, y < 31
 GND_POUR = "GND"
-# HVSSOP-8 (0.65 mm pitch, 1.45 x 0.5 mm pads): pins 1-8 shrunk to 1.45 x 0.3 mm in the DSN
-FINE_PITCH = {"U9": ([str(n) for n in range(1, 9)], (1450, 300))}
+# HVSSOP-8 (0.65 mm pitch, 1.45 x 0.5 mm pads): in the DSN each pad is shrunk
+# to 0.3 mm only on the side(s) facing a neighbour (y extents in um, image coords)
+FINE_PITCH = {"U9": (1450, {"1": (-150, 250), "8": (-150, 250),     # top row: neighbour below
+                            "4": (-250, 150), "5": (-250, 150),     # bottom row: neighbour above
+                            "2": (-150, 150), "3": (-150, 150), "6": (-150, 150), "7": (-150, 150)})}
 ROUTE_GND = True
 
 # Locked pre-routes: (layer, width_mm, via_mm or None, path). Path points are
@@ -183,17 +186,21 @@ def patch_dsn(text, gnd_pins):
     # 2b. fine-pitch pads: their real 0.15 mm gaps are below every clearance
     # rule, so Freerouting would treat the pins as blocked; route to narrower
     # stand-ins (the real pads have a 0.15 mm local clearance in gen_pcb.py)
-    for ref, (nums, (w, h)) in FINE_PITCH.items():
+    for ref, (w, pins) in FINE_PITCH.items():
         m = re.search(r'\(component ("[^"]+"|\S+)\s*\(place %s ' % ref, text)
         i = text.index("(image %s" % m.group(1))
         j = text.index("\n    )", i)
         block = text[i:j]
-        for num in nums:
-            block = re.sub(r"\(pin \S+ %s " % num, "(pin FinePitchPad %s " % num, block)
+        stacks = {}
+        for num, (y0, y1) in pins.items():
+            name = "FinePitch_%d_%d" % (-y0, y1)
+            stacks[name] = (y0, y1)
+            block = re.sub(r"\(pin \S+ %s " % num, "(pin %s %s " % (name, num), block)
         text = text[:i] + block + text[j:]
         k = text.index("(library") + len("(library")
-        text = (text[:k] + "\n    (padstack FinePitchPad (shape (rect F.Cu %d %d %d %d)) (attach off))"
-                % (-w // 2, -h // 2, w // 2, h // 2) + text[k:])
+        text = text[:k] + "".join(
+            "\n    (padstack %s (shape (rect F.Cu %d %d %d %d)) (attach off))"
+            % (name, -w // 2, y0, w // 2, y1) for name, (y0, y1) in stacks.items()) + text[k:]
     # 3. PoE <-> every other class
     classes = re.findall(r"\n    \(class (\S+) ", text)
     rules = "".join("\n    (class_class (classes %s %s) (rule (clearance %d)))"
