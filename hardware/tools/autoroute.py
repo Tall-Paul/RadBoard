@@ -53,6 +53,8 @@ POE_PIN_UM = 300
 J1_POE_PINS = ("7", "9", "10")
 CORNER = (29.0, 31.0)                # gen_pcb.py ISO_X, PRI_Y: no pour at x < 29, y < 31
 GND_POUR = "GND"
+# HVSSOP-8 (0.65 mm pitch, 1.45 x 0.5 mm pads): pins 1-8 shrunk to 1.45 x 0.3 mm in the DSN
+FINE_PITCH = {"U9": ([str(n) for n in range(1, 9)], (1450, 300))}
 ROUTE_GND = True
 
 # Locked pre-routes: (layer, width_mm, via_mm or None, path). Path points are
@@ -178,6 +180,20 @@ def patch_dsn(text, gnd_pins):
     k = text.index("(library") + len("(library")
     text = (text[:k] + "\n    (padstack PoEPinTiny (shape (circle F.Cu %d)) "
             "(shape (circle B.Cu %d)) (attach off))" % (POE_PIN_UM, POE_PIN_UM) + text[k:])
+    # 2b. fine-pitch pads: their real 0.15 mm gaps are below every clearance
+    # rule, so Freerouting would treat the pins as blocked; route to narrower
+    # stand-ins (the real pads have a 0.15 mm local clearance in gen_pcb.py)
+    for ref, (nums, (w, h)) in FINE_PITCH.items():
+        m = re.search(r'\(component ("[^"]+"|\S+)\s*\(place %s ' % ref, text)
+        i = text.index("(image %s" % m.group(1))
+        j = text.index("\n    )", i)
+        block = text[i:j]
+        for num in nums:
+            block = re.sub(r"\(pin \S+ %s " % num, "(pin FinePitchPad %s " % num, block)
+        text = text[:i] + block + text[j:]
+        k = text.index("(library") + len("(library")
+        text = (text[:k] + "\n    (padstack FinePitchPad (shape (rect F.Cu %d %d %d %d)) (attach off))"
+                % (-w // 2, -h // 2, w // 2, h // 2) + text[k:])
     # 3. PoE <-> every other class
     classes = re.findall(r"\n    \(class (\S+) ", text)
     rules = "".join("\n    (class_class (classes %s %s) (rule (clearance %d)))"
