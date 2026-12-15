@@ -1,0 +1,131 @@
+# ESPHome starting config for RadBoard rev A.
+# Pin assignments match hardware/tools/radboard.py and docs/design.md.
+substitutions:
+  name: radboard
+  friendly_name: Radiator
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+api:
+ota:
+  - platform: esphome
+
+ethernet:
+  type: LAN8720
+  mdc_pin: GPIO23
+  mdio_pin: GPIO18
+  clk:                      # ESP32 outputs the 50 MHz RMII clock from its APLL
+    pin: GPIO17
+    mode: CLK_OUT
+  phy_addr: 0
+  power_pin:                # drives LAN8720 nRST high; 10k pull-up on the board
+    number: GPIO5
+    ignore_strapping_warning: true
+
+status_led:
+  pin: GPIO2
+
+one_wire:
+  - platform: gpio
+    pin: GPIO33
+
+output:
+  - platform: gpio
+    id: boost_en
+    pin: GPIO13
+
+switch:
+  # Raw MOSFET gate. Use the "Valve" switch below instead.
+  - platform: gpio
+    id: valve_gate
+    pin: GPIO32
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: template
+    name: Valve
+    id: valve
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - output.turn_on: boost_en
+      - delay: 20ms
+      - switch.turn_on: valve_gate
+    turn_off_action:
+      - switch.turn_off: valve_gate
+      - output.turn_off: boost_en
+
+sensor:
+  - platform: dallas_temp
+    id: room_temp
+    name: Temperature
+    update_interval: 30s
+
+  - platform: adc
+    id: valve_current
+    name: Valve current
+    pin: GPIO34
+    attenuation: 12db
+    update_interval: 2s
+    unit_of_measurement: mA
+    accuracy_decimals: 0
+    filters:
+      - multiply: 200        # INA180A2 x50 on 0.1 ohm = 5 V/A -> 200 mA per volt
+
+  - platform: adc
+    name: 24V rail
+    pin: GPIO35
+    attenuation: 12db
+    update_interval: 10s
+    filters:
+      - multiply: 11.0
+
+  - platform: adc
+    name: 12V PoE rail
+    pin: GPIO36
+    attenuation: 12db
+    update_interval: 10s
+    filters:
+      - multiply: 5.545      # 122k / 22k
+
+binary_sensor:
+  - platform: gpio
+    name: User button
+    pin:
+      number: GPIO4
+      inverted: true
+    on_click:
+      - switch.toggle: valve
+
+  - platform: template
+    name: Valve fault (open circuit)
+    device_class: problem
+    lambda: |-
+      return id(valve).state && id(valve_current).state < 10.0;
+    filters:
+      - delayed_on: 10s
+
+climate:
+  - platform: thermostat
+    name: ${friendly_name}
+    sensor: room_temp
+    min_heating_off_time: 300s
+    min_heating_run_time: 300s
+    min_idle_time: 60s
+    heat_action:
+      - switch.turn_on: valve
+    idle_action:
+      - switch.turn_off: valve
+    default_preset: Home
+    preset:
+      - name: Home
+        default_target_temperature_low: 20 °C
+      - name: Away
+        default_target_temperature_low: 15 °C

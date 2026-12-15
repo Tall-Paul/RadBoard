@@ -1,0 +1,8 @@
+{
+  "name": "radboard-render",
+  "private": true,
+  "description": "3D render of RadBoard from KiCad VRML models (three.js + headless Chromium)",
+  "scripts": { "render": "node shoot.js iso=../../../docs/img/render-3d.png right=../../../docs/img/render-3d-connectors.png top=../../../docs/img/render-top.png" },
+  "dependencies": { "three": "0.170.0" },
+  "devDependencies": { "playwright": "*" }
+}

@@ -1,0 +1,9 @@
+(version 1)
+
+# PoE line side (37-57 V from the cable, before the Ag9912's 1500 V isolation
+# barrier) must keep >= 2.5 mm from every other net. Pads inside the magjack
+# J1 are exempt: their spacing is set by the jack's own (certified) design.
+(rule "PoE isolation creepage"
+  (constraint clearance (min 2.5mm))
+  (condition "A.NetClass == 'PoE' && B.NetClass != 'PoE' && !A.intersectsCourtyard('J1') && !B.intersectsCourtyard('J1')"))
+

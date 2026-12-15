@@ -1,0 +1,160 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#e8ecf0;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { VRMLLoader } from 'three/addons/loaders/VRMLLoader.js';
+
+const params = new URLSearchParams(location.search);
+const VIEW = params.get('view') || 'iso';
+const W = +(params.get('w') || 1600), H = +(params.get('h') || 1100);
+const scene = await (await fetch('scene.json')).json();
+const [BX0, BY0, BX1, BY1] = scene.board;
+const BW = BX1 - BX0, BH = BY1 - BY0, T = scene.thick;
+
+// ---------------------------------------------------------- top texture
+const PX = 40; // px per mm
+async function loadSvg(name) {
+  let txt = await (await fetch(name)).text();
+  const [sw, sh] = scene.svgsize;
+  txt = txt.replace(/width="[\d.]+mm" height="[\d.]+mm"/, `width="${sw * PX}" height="${sh * PX}"`);
+  const url = URL.createObjectURL(new Blob([txt], { type: 'image/svg+xml' }));
+  const img = new Image(); img.src = url; await img.decode(); return img;
+}
+function tinted(img, color) {
+  const c = document.createElement('canvas'); c.width = BW * PX; c.height = BH * PX;
+  const g = c.getContext('2d');
+  const [ox, oy] = scene.svgoff;
+  g.drawImage(img, (ox + BX0) * PX, (oy + BY0) * PX, BW * PX, BH * PX, 0, 0, c.width, c.height);
+  g.globalCompositeOperation = 'source-in'; g.fillStyle = color; g.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+const tex = document.createElement('canvas'); tex.width = BW * PX; tex.height = BH * PX;
+const tg = tex.getContext('2d');
+tg.fillStyle = '#0f5a2e'; tg.fillRect(0, 0, tex.width, tex.height);              // solder mask
+tg.drawImage(tinted(await loadSvg('F.Cu.svg'), '#1c7a3f'), 0, 0);                // copper under mask
+tg.drawImage(tinted(await loadSvg('F.Mask.svg'), '#d8b25c'), 0, 0);              // ENIG pads
+tg.drawImage(tinted(await loadSvg('F.SilkS.svg'), '#f3f3ee'), 0, 0);             // silkscreen
+const topTex = new THREE.CanvasTexture(tex);
+topTex.colorSpace = THREE.SRGBColorSpace;
+topTex.anisotropy = 8;
+topTex.repeat.set(1 / BW, 1 / BH); topTex.offset.set(-BX0 / BW, 1 + BY0 / BH);
+
+// ---------------------------------------------------------- board solid
+const shape = new THREE.Shape();
+shape.moveTo(BX0, -BY0); shape.lineTo(BX1, -BY0); shape.lineTo(BX1, -BY1); shape.lineTo(BX0, -BY1); shape.closePath();
+for (const [x, y, dx, dy] of scene.holes) {
+  const p = new THREE.Path(); p.absellipse(x, -y, dx / 2, dy / 2, 0, Math.PI * 2, true); shape.holes.push(p);
+}
+const boardGeo = new THREE.ExtrudeGeometry(shape, { depth: T, bevelEnabled: false, curveSegments: 24 });
+const board = new THREE.Mesh(boardGeo, [
+  new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.55, metalness: 0.05 }),
+  new THREE.MeshStandardMaterial({ color: 0x8a8a5c, roughness: 0.9 }),
+]);
+board.receiveShadow = true; board.castShadow = true;
+
+const world = new THREE.Scene();
+world.background = new THREE.Color(0xe8ecf0);
+world.add(board);
+
+// ---------------------------------------------------------- components
+const loader = new VRMLLoader();
+const cache = new Map();
+async function model(file) {
+  if (!cache.has(file)) cache.set(file, loader.loadAsync(file));
+  return (await cache.get(file)).clone(true);
+}
+const deg = Math.PI / 180;
+const jobs = [];
+for (const fp of scene.fps) {
+  const g = new THREE.Group();
+  g.position.set(fp.x, -fp.y, T);
+  g.rotation.z = fp.rot * deg;
+  world.add(g);
+  for (const m of fp.models) {
+    jobs.push(model(m.file).then((obj) => {
+      const holder = new THREE.Group();
+      holder.position.set(...m.off);
+      holder.rotation.set(-m.rot[0] * deg, -m.rot[1] * deg, -m.rot[2] * deg, 'ZYX');
+      holder.scale.set(m.scale[0] * 2.54, m.scale[1] * 2.54, m.scale[2] * 2.54); // VRML unit = 0.1 inch
+      holder.add(obj);
+      obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true;
+        if (o.material) { const mats = Array.isArray(o.material) ? o.material : [o.material];
+          for (const mt of mats) mt.side = THREE.DoubleSide; } } });
+      g.add(holder);
+    }).catch((e) => console.warn('model failed', m.file, e)));
+  }
+}
+await Promise.all(jobs);
+
+// placeholder bodies for parts with no KiCad 3D model
+function labelTex(text, w, h, bg, fg) {
+  const c = document.createElement('canvas'); c.width = w * 20; c.height = h * 20;
+  const g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = fg; g.font = `bold ${c.height * 0.12}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.save(); g.translate(c.width / 2, c.height / 2); g.rotate(-Math.PI / 2); g.fillText(text, 0, 0); g.restore();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function box(b, height, mats) {
+  const [x0, y0, x1, y1] = b;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, height), mats);
+  m.position.set((x0 + x1) / 2, -(y0 + y1) / 2, T + height / 2);
+  m.castShadow = m.receiveShadow = true; world.add(m); return m;
+}
+{ // Ag9912LP PoE module
+  const b = scene.boxes.U1, w = b[2] - b[0], h = b[3] - b[1];
+  const side = new THREE.MeshStandardMaterial({ color: 0x1d1f22, roughness: 0.6 });
+  const top = new THREE.MeshStandardMaterial({ map: labelTex('Ag9912LP', w, h, '#1d1f22', '#d0d0d0'), roughness: 0.6 });
+  box(b, 9.5, [side, side, side, side, top, side]);
+}
+{ // ARJP11A shielded RJ45 magjack
+  const b = scene.boxes.J1;
+  const metal = new THREE.MeshStandardMaterial({ color: 0xc4c8cc, metalness: 0.85, roughness: 0.35 });
+  box(b, 13.5, metal);
+  const mouth = new THREE.Mesh(new THREE.BoxGeometry(1.2, 11.5, 8.5),
+    new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.8 }));
+  mouth.position.set(b[0] + 0.5, -(b[1] + b[3]) / 2, T + 6.0); world.add(mouth);
+  for (const dy of [-4.6, 4.6]) { // LED windows
+    const led = new THREE.Mesh(new THREE.BoxGeometry(0.4, 2.2, 1.6),
+      new THREE.MeshStandardMaterial({ color: dy < 0 ? 0x2bd14a : 0xf2b511, emissive: dy < 0 ? 0x0b3a14 : 0x3a2a04 }));
+    led.position.set(b[0] - 0.05, -(b[1] + b[3]) / 2 + dy, T + 11.6); world.add(led);
+  }
+}
+
+// ---------------------------------------------------------- lights & camera
+world.add(new THREE.HemisphereLight(0xffffff, 0x8a8f96, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+sun.position.set(BX0 - 60, -BY1 - 90, 160); sun.target.position.set(50, -40, 0);
+sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, near: 1, far: 500 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+world.add(sun, sun.target);
+const fill = new THREE.DirectionalLight(0xffffff, 0.6); fill.position.set(200, 100, 120); world.add(fill);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(1000, 1000), new THREE.ShadowMaterial({ opacity: 0.18 }));
+ground.position.z = -3.5; ground.receiveShadow = true; world.add(ground);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const cx = (BX0 + BX1) / 2, cy = -(BY0 + BY1) / 2;
+let camera;
+if (VIEW === 'top') {
+  const aspect = W / H, half = 47;
+  camera = new THREE.OrthographicCamera(-half * aspect, half * aspect, half, -half, 1, 1000);
+  camera.position.set(cx, cy, 300); camera.up.set(0, 1, 0); camera.lookAt(cx, cy, 0);
+} else {
+  camera = new THREE.PerspectiveCamera(30, W / H, 1, 2000);
+  if (VIEW === 'iso') camera.position.set(cx - 62, cy - 128, 108);
+  else camera.position.set(cx + 85, cy - 115, 80);   // 'right': field-connector side
+  camera.up.set(0, 0, 1); camera.lookAt(cx, cy + 4, 0);
+}
+renderer.render(world, camera);
+window.__done = true;
+</script></body></html>

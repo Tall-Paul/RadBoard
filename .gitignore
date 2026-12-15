@@ -1,0 +1,19 @@
+# KiCad
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.lck
+_autosave-*
+hardware/tools/RadBoard.net
+# Python
+__pycache__/
+# ESPHome
+firmware/esphome/.esphome/
+firmware/esphome/secrets.yaml
+hardware/tools/render/node_modules/
+hardware/tools/render/package-lock.json
+hardware/tools/render/models
+hardware/tools/render/scene.json
+hardware/tools/render/F.*.svg
+hardware/logs/
+hardware/freerouting.json
